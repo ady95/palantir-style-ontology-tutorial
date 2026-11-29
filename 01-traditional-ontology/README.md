@@ -14,6 +14,7 @@ java -version           # 04번 HermiT 추론기에만 필요 (Java 8+)
 
 | 파일 | 장 | 내용 |
 |---|---|---|
+| [`00_rdf_basics.py`](00_rdf_basics.py) | 05 | 작은 그래프로 트리플·Turtle, RDFS/OWL 추론, 분리 공리 모순, 열린 세계 가정(Functional 속성 → sameAs, 기록 없음 ≠ 미제출) |
 | [`ontology/taxos.ttl`](ontology/taxos.ttl) | 05·06 | 클래스·속성·공리(TBox). 분리 공리, "법인 ⊑ 일반과세자", 역관계, 정의 클래스 |
 | [`01_build_graph.py`](01_build_graph.py) | 07 | CSV → RDF 인스턴스(ABox) 변환, `output/taxos_data.ttl` 저장 |
 | [`02_sparql_queries.py`](02_sparql_queries.py) | 08 | SPARQL: 유형별 고객 수, **기한 임박 + 자료 미제출 고객**, 미등록 신고, 업무량 초과 담당자 |
@@ -24,6 +25,7 @@ java -version           # 04번 HermiT 추론기에만 필요 (Java 8+)
 
 ```bash
 cd 01-traditional-ontology
+uv run python 00_rdf_basics.py
 uv run python 01_build_graph.py
 uv run python 02_sparql_queries.py
 uv run python 03_reasoning_owlrl.py
