@@ -20,8 +20,13 @@ LLM 에이전트 비교(28장)는 시나리오마다 3번만 돌렸다. 엔진�
 
 ```bash
 uv run python 10-benchmarks/guarantees/run.py            # 세 도메인, Action 마다 대상 8개 (약 1분)
+uv run python 10-benchmarks/guarantees/mutants.py      # 돌연변이 시험: 엔진을 일부러 고장 내고 측정이 잡는지
 uv run python 10-benchmarks/summary.py                   # 장마다 저장한 결과를 한 표로 → 10-benchmarks/results/summary.md
 uv run pytest -q tests/test_guarantees.py
 ```
 
-결과: [results/guarantees.json](results/guarantees.json), 종합 표 [../results/summary.md](../results/summary.md)
+측정이 헛돌지 않는지는 `mutants.py` 로 확인한다. 역할 검사·멱등 키 선점·실행 기록을 하나씩 메모리에서 끄고 다시 재면,
+각각 권한 위반 차단·멱등 재전송·요청/변경 기록이 떨어진다. 판단·실행 일치는 세 고장 모두 100% 그대로다
+(`check()` 와 `apply()` 가 같은 코드를 쓰므로 둘 다 함께 틀린다) — 그래서 이 지표만으로는 안전을 말할 수 없다.
+
+결과: [results/guarantees.json](results/guarantees.json), [results/mutants.txt](results/mutants.txt), 종합 표 [../results/summary.md](../results/summary.md)
