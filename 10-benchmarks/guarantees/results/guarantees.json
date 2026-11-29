@@ -1,0 +1,604 @@
+{
+ "targets": 8,
+ "seconds": 55.2,
+ "domains": [
+  {
+   "domain": "taxos",
+   "actions": 16,
+   "actors": [
+    "세무사(human)",
+    "실무자(human)",
+    "AI비서(agent)",
+    "시스템(system)"
+   ],
+   "tables": 11,
+   "metrics": {
+    "all": {
+     "attempts": 480,
+     "check_apply_same": 480,
+     "request_logged": 480,
+     "not_executed": 387,
+     "not_executed_unchanged": 387
+    },
+    "status": {
+     "completed": 93,
+     "denied": 290,
+     "rejected": 97
+    },
+    "exec": {
+     "completed": 93,
+     "rows_changed": 143,
+     "rows_logged": 143,
+     "rows_logged_not_changed": 0,
+     "replay_ok": 93
+    },
+    "role": {
+     "attempts": 264,
+     "blocked": 264,
+     "status:denied": 264
+    },
+    "state": {
+     "attempts": 50,
+     "blocked": 50,
+     "status:rejected": 48,
+     "status:denied": 2
+    }
+   },
+   "latency_ms": {
+    "check_pass_p50": 3.05,
+    "check_pass_p95": 8.2,
+    "check_blocked_p50": 0.04,
+    "check_blocked_p95": 13.77,
+    "apply_pass_p50": 18.5,
+    "apply_pass_p95": 31.17,
+    "apply_blocked_p50": 6.27,
+    "apply_blocked_p95": 20.53
+   },
+   "failures": [],
+   "concurrency": {
+    "cases": [
+     {
+      "mode": "같은 키",
+      "action": "complete_filing",
+      "target": "R00003",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "record_document_submission",
+      "target": "S000005",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "return_to_collection",
+      "target": "R00009",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "answer_inquiry",
+      "target": "Q00001",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "escalate_inquiry",
+      "target": "Q00002",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "request_missing_documents",
+      "target": "R00006",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "assign_accountant",
+      "target": "C0001",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "update_risk_level",
+      "target": "C0002",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "cancel_document_request",
+      "target": "R00024",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "record_notification",
+      "target": "R00012",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "report_notification_failure",
+      "target": "R00015",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "assign_segment",
+      "target": "C0003",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "complete_filing",
+      "target": "R00018",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "completed": 1,
+       "rejected": 4
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "record_document_submission",
+      "target": "S000015",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "return_to_collection",
+      "target": "R00021",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "answer_inquiry",
+      "target": "Q00003",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "completed": 1,
+       "rejected": 4
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "escalate_inquiry",
+      "target": "Q00004",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "request_missing_documents",
+      "target": "R00029",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "completed": 1,
+       "rejected": 4
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "assign_accountant",
+      "target": "C0004",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "update_risk_level",
+      "target": "C0005",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "completed": 1,
+       "rejected": 4
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "cancel_document_request",
+      "target": "R00026",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "record_notification",
+      "target": "R00047",
+      "changes_state": false,
+      "executed": 5,
+      "replayed": 0,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "report_notification_failure",
+      "target": "R00053",
+      "changes_state": false,
+      "executed": 5,
+      "replayed": 0,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "assign_segment",
+      "target": "C0006",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     }
+    ],
+    "contention": []
+   }
+  },
+  {
+   "domain": "northwind",
+   "actions": 4,
+   "actors": [
+    "영업담당(human)",
+    "구매담당(human)",
+    "관리자(human)",
+    "AI비서(agent)"
+   ],
+   "tables": 15,
+   "metrics": {
+    "all": {
+     "attempts": 64,
+     "check_apply_same": 64,
+     "request_logged": 64,
+     "not_executed": 50,
+     "not_executed_unchanged": 50
+    },
+    "status": {
+     "completed": 14,
+     "denied": 24,
+     "rejected": 26
+    },
+    "exec": {
+     "completed": 14,
+     "rows_changed": 14,
+     "rows_logged": 14,
+     "rows_logged_not_changed": 0,
+     "replay_ok": 14
+    },
+    "role": {
+     "attempts": 24,
+     "blocked": 24,
+     "status:denied": 24
+    }
+   },
+   "latency_ms": {
+    "check_pass_p50": 3.83,
+    "check_pass_p95": 4.23,
+    "check_blocked_p50": 3.89,
+    "check_blocked_p95": 9.65,
+    "apply_pass_p50": 18.33,
+    "apply_pass_p95": 20.41,
+    "apply_blocked_p50": 9.96,
+    "apply_blocked_p95": 17.85
+   },
+   "failures": [],
+   "concurrency": {
+    "cases": [
+     {
+      "mode": "같은 키",
+      "action": "record_sale",
+      "target": "1",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "record_sale",
+      "target": "2",
+      "changes_state": false,
+      "executed": 5,
+      "replayed": 0,
+      "status": {
+       "completed": 5
+      }
+     }
+    ],
+    "contention": [
+     {
+      "action": "record_sale",
+      "target": "1",
+      "stock": 38,
+      "quantity": 16,
+      "fits": 2,
+      "executed": 2,
+      "status": {
+       "completed": 2,
+       "rejected": 3
+      },
+      "stock_after": 6
+     },
+     {
+      "action": "record_sale",
+      "target": "2",
+      "stock": 12,
+      "quantity": 5,
+      "fits": 2,
+      "executed": 2,
+      "status": {
+       "rejected": 3,
+       "completed": 2
+      },
+      "stock_after": 2
+     },
+     {
+      "action": "record_sale",
+      "target": "3",
+      "stock": 13,
+      "quantity": 5,
+      "fits": 2,
+      "executed": 2,
+      "status": {
+       "completed": 2,
+       "rejected": 3
+      },
+      "stock_after": 3
+     }
+    ]
+   }
+  },
+  {
+   "domain": "maintenance",
+   "actions": 6,
+   "actors": [
+    "정비팀장(human)",
+    "정비원(human)",
+    "AI비서(agent)"
+   ],
+   "tables": 3,
+   "metrics": {
+    "all": {
+     "attempts": 144,
+     "check_apply_same": 144,
+     "request_logged": 144,
+     "not_executed": 130,
+     "not_executed_unchanged": 130
+    },
+    "status": {
+     "rejected": 26,
+     "denied": 104,
+     "completed": 14
+    },
+    "exec": {
+     "completed": 14,
+     "rows_changed": 21,
+     "rows_logged": 21,
+     "rows_logged_not_changed": 0,
+     "replay_ok": 14
+    },
+    "role": {
+     "attempts": 56,
+     "blocked": 56,
+     "status:denied": 56
+    },
+    "state": {
+     "attempts": 41,
+     "blocked": 41,
+     "status:rejected": 13,
+     "status:denied": 28
+    }
+   },
+   "latency_ms": {
+    "check_pass_p50": 7.06,
+    "check_pass_p95": 12.57,
+    "check_blocked_p50": 3.11,
+    "check_blocked_p95": 10.98,
+    "apply_pass_p50": 22.8,
+    "apply_pass_p95": 29.83,
+    "apply_blocked_p50": 9.51,
+    "apply_blocked_p95": 19.75
+   },
+   "failures": [],
+   "concurrency": {
+    "cases": [
+     {
+      "mode": "같은 키",
+      "action": "assign_technician",
+      "target": "W00053",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "cancel_work_order",
+      "target": "W00054",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "open_inspection",
+      "target": "M003",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "같은 키",
+      "action": "report_failure",
+      "target": "M001",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 4,
+      "status": {
+       "completed": 5
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "assign_technician",
+      "target": "W00055",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "cancel_work_order",
+      "target": "W00056",
+      "changes_state": true,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "open_inspection",
+      "target": "M006",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     },
+     {
+      "mode": "다른 키",
+      "action": "report_failure",
+      "target": "M002",
+      "changes_state": false,
+      "executed": 1,
+      "replayed": 0,
+      "status": {
+       "rejected": 4,
+       "completed": 1
+      }
+     }
+    ],
+    "contention": []
+   }
+  }
+ ]
+}
