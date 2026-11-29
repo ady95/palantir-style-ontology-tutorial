@@ -25,7 +25,7 @@ PostgreSQL + Python 기반 오픈소스로 직접 구현하고 AI 에이전트�
 | `07-northwind-project/` | Northwind 기반 주문·재고 관리 (발주 업무) | 32장 |
 | `08-tax-os-project/` | 세무 업무 자동화 (합성 데이터, 업무 규칙 목록, 상담·신고) | 33~34장 |
 | `09-auto-ontology/` | Operational Ontology 자동 생성 (업무 문서에서 규칙·Action 추출, Q/A 기반 생성과 전문가 검증·등록 관문) | 36~37장 |
-| `10-benchmarks/` | PoC·비교 실험 — 에이전트 비교 `agent_comparison/`, 방식별 비교 `approach_comparison/`, 재사용성 `reuse/`, 엔진 보장 전수 측정 `guarantees/`, 결과 종합 `summary.py` | 28·31·35·39장 |
+| `10-benchmarks/` | PoC·비교 실험 — 같은 질문 네 방식(RAG·그래프·SQL·온톨로지) `qa_comparison/`, 에이전트 비교 `agent_comparison/`, 방식별 비교 `approach_comparison/`, 재사용성 `reuse/`, 엔진 보장 전수 측정 `guarantees/`, 결과 종합 `summary.py` | 3·28·31·35·39장 |
 | `datasets/` | 공개·합성 실습 데이터 | |
 | `tests/` | 통합 테스트 | |
 

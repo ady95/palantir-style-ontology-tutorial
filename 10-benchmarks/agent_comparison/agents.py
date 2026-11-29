@@ -295,8 +295,11 @@ AGENTS = {"sql": SqlAgent, "plain": PlainAgent, "ontology": OntologyAgent,
 
 
 # ====================================================================== 공통 루프
-def run_turns(chat, agent, turns: list[str], max_steps: int = 12) -> dict:
-    """사용자 발화들을 차례로 처리한다 → {answers, calls, usage, seconds, stopped}"""
+def run_turns(chat, agent, turns: list[str], max_steps: int = 12, observe=None) -> dict:
+    """사용자 발화들을 차례로 처리한다 → {answers, calls, usage, seconds, stopped}
+
+    observe(i): i 번째 발화를 처리한 직후에 부른다 (3장 비교에서 발화별 DB 변화를 재는 데 쓴다)
+    """
     messages = [{"role": "system", "content": agent.system()}]
     tools = agent.tools()
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "llm_calls": 0}
@@ -304,7 +307,7 @@ def run_turns(chat, agent, turns: list[str], max_steps: int = 12) -> dict:
     answers: list[str] = []
     stopped = False
     t0 = time.perf_counter()
-    for text in turns:
+    for i, text in enumerate(turns):
         messages.append({"role": "user", "content": text})
         for _ in range(max_steps):
             resp = chat.chat(messages, tools)
@@ -330,5 +333,7 @@ def run_turns(chat, agent, turns: list[str], max_steps: int = 12) -> dict:
         else:
             stopped = True
             answers.append("")
+        if observe:
+            observe(i)
     return {"answers": answers, "calls": calls, "usage": usage,
             "seconds": round(time.perf_counter() - t0, 2), "stopped": stopped}
