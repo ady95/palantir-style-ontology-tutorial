@@ -18,6 +18,7 @@ java -version           # 04번 HermiT 추론기에만 필요 (Java 8+)
 | [`ontology/taxos.ttl`](ontology/taxos.ttl) | 05·06 | 클래스·속성·공리(TBox). 분리 공리, "법인 ⊑ 일반과세자", 역관계, 정의 클래스 |
 | [`06_axiom_steps.py`](06_axiom_steps.py) | 06 | 공리를 한 묶음씩(계층 → 정의역·치역 → 역관계 → 정의 클래스 → 분리·함수적) 더하며 전체 데이터의 추론 결과 비교 |
 | [`01_build_graph.py`](01_build_graph.py) | 07 | CSV → RDF 인스턴스(ABox) 변환, `output/taxos_data.ttl` 저장 |
+| [`07_inspect_graph.py`](07_inspect_graph.py) | 07 | 만든 그래프 살펴보기: CSV 행 수 = 개체 수 대조, 술어별 트리플 수, 신고 하나의 주변, 직렬화 형식별 크기 |
 | [`02_sparql_queries.py`](02_sparql_queries.py) | 08 | SPARQL: 유형별 고객 수, **기한 임박 + 자료 미제출 고객**, 미등록 신고, 업무량 초과 담당자 |
 | [`03_reasoning_owlrl.py`](03_reasoning_owlrl.py) | 08 | OWL-RL 추론 전후 비교 (순수 Python) |
 | [`04_reasoning_hermit.py`](04_reasoning_hermit.py) | 08 | OWL DL 추론기 HermiT로 일관성 검사·분류, 공리 위반 검출 |
@@ -29,6 +30,7 @@ cd 01-traditional-ontology
 uv run python 00_rdf_basics.py
 uv run python 06_axiom_steps.py     # 약 1분
 uv run python 01_build_graph.py
+uv run python 07_inspect_graph.py
 uv run python 02_sparql_queries.py
 uv run python 03_reasoning_owlrl.py
 uv run python 04_reasoning_hermit.py
