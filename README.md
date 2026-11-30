@@ -49,7 +49,7 @@ bash scripts/load_maintenance.sh  # 설비 정비 합성 데이터 (35장, 이�
 
 | 데이터베이스 | 용도 |
 |---|---|
-| `ontology` | 온톨로지 엔진 메타데이터·업무 상태·감사 로그 |
+| `ontology` | Ontology Registry 정의 버전 (엔진의 실행 기록·감사 로그는 각 업무 DB의 `minionto` 스키마) |
 | `northwind` | Northwind 샘플 데이터 ([datasets/northwind](datasets/northwind/)) |
 | `taxos` | 세무 사무소 합성 데이터 ([datasets/taxos](datasets/taxos/)) |
 | `maintenance` | 설비 정비 합성 데이터, 35장 ([datasets/maintenance](datasets/maintenance/)) |
