@@ -1,0 +1,680 @@
+ontology:
+  name: auto
+  version: 0.1.0
+  display_name: auto (Auto Ontology 변환)
+datasource:
+  url_env: TAXOS_DATABASE_URL
+object_types:
+  Accountant:
+    display_name: Accountant
+    description: An accountant and their role, team, workload capacity, approval authority,
+      and contact information.
+    source:
+      table: accountants
+      primary_key: accountant_id
+    title_property: name
+    properties:
+      accountant_id:
+        type: string
+        required: true
+        description: Identifies the accountant associated with consultations and customers
+          or assigned tasks.
+      name:
+        type: string
+        required: true
+        description: The accountant’s personal name.
+      role:
+        type: enum
+        values:
+        - 세무사
+        - 실무자
+        required: true
+        description: The accountant’s professional role, such as practitioner or tax
+          accountant.
+      team:
+        type: string
+        required: true
+        description: The business team the accountant is part of.
+      max_workload:
+        type: integer
+        required: true
+        display_name: Maximum Workload
+        description: The upper limit on the workload that can be assigned to the accountant.
+      can_approve:
+        type: boolean
+        required: true
+        description: Whether the accountant is authorized to approve.
+      email:
+        type: string
+        required: true
+        description: The email address used to contact the accountant.
+  Consultation:
+    display_name: Consultation
+    description: An interaction in which an inquiry is discussed and guidance is provided.
+    source:
+      table: consultations
+      primary_key: consultation_id
+    title_property: consultation_id
+    properties:
+      consultation_id:
+        type: string
+        required: true
+        description: Uniquely identifies a consultation.
+      customer_id:
+        type: string
+        required: true
+      accountant_id:
+        type: string
+        required: true
+      channel:
+        type: enum
+        values:
+        - 전화
+        - 카카오톡
+        - 이메일
+        - 방문
+        required: true
+        description: Indicates how the consultation took place, such as in person,
+          by phone, through KakaoTalk, or by email.
+      consulted_at:
+        type: datetime
+        required: true
+        display_name: Consultation Date And Time
+        description: Records when the consultation occurred, in YYYY-MM-DD HH:MM:SS
+          format.
+      topic:
+        type: string
+        required: true
+        description: Describes the inquiry subject discussed during the consultation.
+      summary:
+        type: string
+        required: true
+        description: Summarizes the inquiry discussed and the guidance given during
+          the consultation.
+  Customer:
+    display_name: Customer
+    description: A customer and their business, contact, risk, and contract details.
+    source:
+      table: customers
+      primary_key: customer_id
+    title_property: company_name
+    properties:
+      customer_id:
+        type: string
+        required: true
+        description: Identifies the customer associated with consultations, segments,
+          inquiries, notifications, and risk events.
+      company_name:
+        type: string
+        required: true
+        description: The name under which the customer’s business is known.
+      representative:
+        type: string
+        required: true
+        description: The person representing the customer’s business.
+      business_reg_no:
+        type: string
+        required: true
+        display_name: Business Registration Number
+        description: The registration number assigned to the customer’s business,
+          shown in a 3-2-5 digit format.
+      business_type:
+        type: enum
+        values:
+        - 개인
+        - 법인
+        required: true
+        description: Classifies the customer’s business as an individual or corporation.
+      vat_type:
+        type: enum
+        values:
+        - 일반과세자
+        - 간이과세자
+        required: true
+        description: Classifies the customer’s VAT taxpayer status, such as general
+          or simplified taxation.
+      industry:
+        type: string
+        required: true
+        description: The sector in which the customer’s business operates, such as
+          a café or manufacturing.
+      status:
+        type: enum
+        values:
+        - 영업
+        - 휴업
+        - 폐업
+        required: true
+        display_name: Business Status
+        description: Indicates whether the customer’s business is operating, suspended,
+          or closed.
+      risk_level:
+        type: enum
+        values:
+        - 낮음
+        - 보통
+        - 높음
+        required: true
+        description: Indicates the customer’s assessed risk category, such as low,
+          medium, or high.
+      accountant_id:
+        type: string
+        required: true
+      phone:
+        type: string
+        required: true
+        display_name: Phone Number
+        description: A telephone contact number for the customer, shown in a 3-4-4
+          digit format.
+      contracted_at:
+        type: date
+        required: true
+        display_name: Contract Date
+        description: The date the customer entered into a contract, in YYYY-MM-DD
+          format.
+  CustomerSegment:
+    display_name: Customer Segment
+    description: A customer segment assignment, including its inference evidence and
+      lifecycle status.
+    source:
+      table: customer_segments
+      primary_key: segment_id
+    title_property: segment_id
+    properties:
+      segment_id:
+        type: string
+        required: true
+        description: Uniquely identifies the customer segment associated with the
+          assignment.
+      customer_id:
+        type: string
+        required: true
+      segment:
+        type: enum
+        values:
+        - 기한후신고이력
+        - 연락두절이력
+        - 반복위험
+        required: true
+        description: Names the customer segment assigned in the record.
+      status:
+        type: enum
+        values:
+        - 유효
+        - 해제
+        required: true
+        description: Indicates the lifecycle state of the customer segment assignment.
+      inferred_by:
+        type: string
+        required: true
+        description: Identifies the entity that inferred the customer segment.
+      evidence:
+        type: string
+        description: Records the information supporting the inferred customer segment.
+      assigned_at:
+        type: datetime
+        required: true
+        description: Records when the customer segment was assigned.
+      released_at:
+        type: datetime
+        description: Records when the customer segment was released.
+      released_by:
+        type: string
+        description: Identifies the entity that released the customer segment.
+  DocumentSubmission:
+    display_name: Document Submission
+    description: A document submission and its request and submission status.
+    source:
+      table: document_submissions
+      primary_key: submission_id
+    title_property: submission_id
+    properties:
+      submission_id:
+        type: string
+        required: true
+        description: Identifies a document submission.
+      return_id:
+        type: string
+        required: true
+      doc_type_code:
+        type: string
+        required: true
+      status:
+        type: enum
+        values:
+        - 미요청
+        - 요청됨
+        - 제출완료
+        - 해당없음
+        required: true
+        description: Indicates whether the document is submitted, requested, not requested,
+          or not applicable.
+      requested_at:
+        type: date
+        display_name: Requested Date
+        description: Records when the document was requested, in YYYY-MM-DD format.
+      submitted_at:
+        type: date
+        display_name: Submitted Date
+        description: Records when the document was submitted, in YYYY-MM-DD format.
+  DocumentType:
+    display_name: Document Type
+    description: A category of document and the taxpayer groups to which it applies.
+    source:
+      table: document_types
+      primary_key: doc_type_code
+    title_property: doc_name
+    properties:
+      doc_type_code:
+        type: string
+        required: true
+        display_name: Document Type Code
+        description: Identifies the document category associated with a submission,
+          using codes such as D01.
+      doc_name:
+        type: string
+        required: true
+        display_name: Document Type Name
+        description: Provides the business label for the document category, such as
+          sales tax invoice details.
+      for_general:
+        type: boolean
+        required: true
+        display_name: Applies To General Taxpayers
+        description: Indicates whether the document category is applicable to general
+          taxpayers.
+      for_simplified:
+        type: boolean
+        required: true
+        display_name: Applies To Simplified Taxpayers
+        description: Indicates whether the document category is applicable to simplified
+          taxpayers.
+      for_corporation:
+        type: boolean
+        required: true
+        display_name: Applies To Corporations
+        description: Indicates whether the document category is applicable to corporations.
+  Inquiry:
+    display_name: Inquiry
+    description: A question received through a channel, including its status, answer,
+      and escalation details.
+    source:
+      table: inquiries
+      primary_key: inquiry_id
+    title_property: inquiry_id
+    properties:
+      inquiry_id:
+        type: string
+        required: true
+        description: Uniquely identifies an inquiry.
+      customer_id:
+        type: string
+        required: true
+      channel:
+        type: enum
+        values:
+        - 카카오톡
+        - 이메일
+        - 전화
+        - 홈페이지
+        required: true
+        description: Indicates how the question was received, such as by email, telephone,
+          website, or KakaoTalk.
+      received_at:
+        type: datetime
+        required: true
+        description: Records when the question arrived, in YYYY-MM-DD HH:MM:SS format.
+      question:
+        type: string
+        required: true
+        description: Contains the question submitted by the inquirer.
+      category:
+        type: enum
+        values:
+        - 자료제출
+        - 신고일정
+        - 세금계산
+        - 휴폐업
+        - 기타
+        required: true
+        description: Classifies the inquiry by subject, such as document submission,
+          filing schedules, or tax calculations.
+      status:
+        type: enum
+        values:
+        - 접수
+        - 답변완료
+        - 담당자확인
+        required: true
+        description: Indicates the inquiry's current stage, such as received.
+      answer:
+        type: string
+        description: Contains the response provided to the inquiry.
+      answered_by:
+        type: string
+        description: Identifies the person who provided the response.
+      answered_at:
+        type: datetime
+        description: Records when the response was provided.
+      escalation:
+        type: string
+        description: Contains details about the inquiry's escalation.
+  Notification:
+    display_name: Notification
+    description: A message generated for an event and delivered to a recipient through
+      a specified channel.
+    source:
+      table: notifications
+      primary_key: notification_id
+    title_property: notification_id
+    properties:
+      notification_id:
+        type: string
+        required: true
+        description: Uniquely identifies the notification.
+      event_id:
+        type: integer
+        required: true
+        description: Identifies the event that generated the notification.
+      event_type:
+        type: string
+        required: true
+        description: Classifies the event associated with the notification.
+      customer_id:
+        type: string
+        required: true
+      return_id:
+        type: string
+      channel:
+        type: enum
+        values:
+        - 문자
+        - 메일
+        - 메신저
+        required: true
+        description: Specifies the delivery method used for the notification.
+      recipient:
+        type: enum
+        values:
+        - 고객
+        - 세무사
+        required: true
+        description: Identifies the intended recipient of the message.
+      status:
+        type: enum
+        values:
+        - 발송완료
+        - 발송실패
+        required: true
+        description: Indicates the notification's current status.
+      external_id:
+        type: string
+        description: Identifies the notification using an external identifier.
+      attempts:
+        type: integer
+        required: true
+        display_name: Delivery Attempts
+        description: Counts the attempts made to deliver the notification.
+      sent_at:
+        type: datetime
+        required: true
+        description: Records the date and time the notification was sent.
+      detail:
+        type: string
+        description: Provides additional information about the notification.
+  RiskEvent:
+    display_name: Risk Event
+    description: An event relevant to risk, such as a late filing, penalty assessment,
+      delayed document submission, or loss of contact.
+    source:
+      table: risk_events
+      primary_key: event_id
+    title_property: event_id
+    properties:
+      event_id:
+        type: string
+        required: true
+        description: Identifies a specific risk event.
+      customer_id:
+        type: string
+        required: true
+      event_type:
+        type: enum
+        values:
+        - 기한후신고
+        - 가산세부과
+        - 연락두절
+        - 자료지연제출
+        required: true
+        description: Classifies the risk event, such as a late filing or penalty assessment.
+      occurred_at:
+        type: date
+        required: true
+        display_name: Occurrence Date
+        description: Records when the risk event occurred, in YYYY-MM-DD format.
+      note:
+        type: string
+        display_name: Event Note
+        description: Provides additional context about the risk event and its circumstances.
+  Task:
+    display_name: Task
+    description: A unit of work to be completed, including its status, due date, and
+      creation details.
+    source:
+      table: tasks
+      primary_key: task_id
+    title_property: task_id
+    properties:
+      task_id:
+        type: string
+        required: true
+        description: Uniquely identifies a task.
+      customer_id:
+        type: string
+        required: true
+      return_id:
+        type: string
+      task_type:
+        type: enum
+        values:
+        - 자료요청
+        - 신고서검토
+        - 고객연락
+        - 담당자배정
+        required: true
+        description: Classifies the work involved, such as reviewing a filing or requesting
+          documents.
+      assignee_id:
+        type: string
+        required: true
+      status:
+        type: enum
+        values:
+        - 대기
+        - 진행중
+        - 완료
+        - 취소
+        required: true
+        description: Indicates the task's current progress, such as pending, in progress,
+          or completed.
+      due_date:
+        type: date
+        required: true
+        description: Specifies the task's deadline in YYYY-MM-DD format.
+      created_by:
+        type: enum
+        values:
+        - human
+        - agent
+        - system
+        required: true
+        description: Identifies the person or source that created the task.
+      created_at:
+        type: datetime
+        required: true
+        description: Records when the task was created, in YYYY-MM-DD HH:MM:SS format.
+      note:
+        type: string
+        description: Provides supplemental task information, such as details of requested
+          documents.
+  TaxReturn:
+    display_name: Tax Return
+    description: A tax filing for a specific tax type and period, including its due
+      date and filing status.
+    source:
+      table: tax_returns
+      primary_key: return_id
+    title_property: period
+    properties:
+      return_id:
+        type: string
+        required: true
+        description: Identifies the tax filing associated with document submissions,
+          notifications, and tasks.
+      customer_id:
+        type: string
+        required: true
+      tax_kind:
+        type: string
+        required: true
+        description: Categorizes the filing by tax and return type, such as a final
+          value-added tax return.
+      period:
+        type: string
+        required: true
+        display_name: Tax Period
+        description: Specifies the tax period covered by the filing, such as a year
+          or a numbered period within a year.
+      due_date:
+        type: date
+        required: true
+        description: Specifies the filing deadline in YYYY-MM-DD format.
+      status:
+        type: enum
+        values:
+        - 자료수집중
+        - 검토중
+        - 신고완료
+        - 기한후신고
+        required: true
+        display_name: Filing Status
+        description: Indicates the filing's current progress or status, such as completed,
+          collecting documents, under review, or filed late.
+      filed_at:
+        type: date
+        display_name: Filed Date
+        description: Records when the filing was submitted, in YYYY-MM-DD format.
+link_types:
+  consultation_accountant:
+    from: Consultation
+    to: Accountant
+    cardinality: many_to_one
+    from_key: accountant_id
+    to_key: accountant_id
+    forward_name: accountant
+    reverse_name: consultations
+  task_assignee:
+    from: Task
+    to: Accountant
+    cardinality: many_to_one
+    from_key: assignee_id
+    to_key: accountant_id
+    forward_name: assignee
+    reverse_name: tasks
+  notification_return:
+    from: Notification
+    to: TaxReturn
+    cardinality: many_to_one
+    from_key: return_id
+    to_key: return_id
+    forward_name: return
+    reverse_name: notifications
+  task_return:
+    from: Task
+    to: TaxReturn
+    cardinality: many_to_one
+    from_key: return_id
+    to_key: return_id
+    forward_name: return
+    reverse_name: tasks
+  notification_customer:
+    from: Notification
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: notifications
+  risk_event_customer:
+    from: RiskEvent
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: risk_events
+  document_submission_document_type:
+    from: DocumentSubmission
+    to: DocumentType
+    cardinality: many_to_one
+    from_key: doc_type_code
+    to_key: doc_type_code
+    forward_name: document_type
+    reverse_name: document_submissions
+  consultation_customer:
+    from: Consultation
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: consultations
+  task_customer:
+    from: Task
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: tasks
+  customer_accountant:
+    from: Customer
+    to: Accountant
+    cardinality: many_to_one
+    from_key: accountant_id
+    to_key: accountant_id
+    forward_name: accountant
+    reverse_name: customers
+  tax_return_customer:
+    from: TaxReturn
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: tax_returns
+  customer_segment_customer:
+    from: CustomerSegment
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: customer_segments
+  document_submission_return:
+    from: DocumentSubmission
+    to: TaxReturn
+    cardinality: many_to_one
+    from_key: return_id
+    to_key: return_id
+    forward_name: return
+    reverse_name: document_submissions
+  inquiry_customer:
+    from: Inquiry
+    to: Customer
+    cardinality: many_to_one
+    from_key: customer_id
+    to_key: customer_id
+    forward_name: customer
+    reverse_name: inquiries
+actions: {}

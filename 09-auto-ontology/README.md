@@ -44,3 +44,26 @@ uv run pytest -q tests/test_review_gate.py
 등록 관문: 검증기 · 검토 완료(모든 Action 결정, 문서에 답이 없던 질문에 전문가 답) · 변경 범위(활성 버전과의 차이가 검토한 Action 안에만,
 breaking 은 명시 허용) · DB 대조 · 샌드박스 실행(항상 롤백) · Q/A 테스트. 모두 통과해야 Registry 에 draft 로 등록하고,
 활성화는 등록자가 아닌 다른 사람이 한다(19장 Registry 규칙).
+
+## 38장 — NVIDIA Auto Ontology 의미 모델 → MiniOnto
+
+[NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)(Apache 2.0, 실측 커밋 086b25e)가 세무 DB 에서 만든 의미 모델을
+MiniOnto 의 객체 모델로 옮기고, 손으로 쓴 세무 정의(v0.8.0)의 운영 계층(Action·권한·보안·상태 머신)을 결합한다. LLM 불필요.
+
+| 파일 | 내용 |
+|---|---|
+| [`ao_adapter.py`](ao_adapter.py) | 변환(용어 → 객체, 컬럼 → 속성, 외래키 → 링크), DB 제약으로 enum·기본 키 보강, 비교·이름 맞춤안·결합 |
+| [`38_mapping.py`](38_mapping.py) | 의미 모델 → 변환 → 비교 → 결합 시도 → 이름 맞춤 → 관문(검증기·DB 대조·판단 비교, 항상 롤백) |
+| [`review/mapping_review.yaml`](review/mapping_review.yaml) | 이름 맞춤 검토 기록 (세무사 A001, 저자가 전문가 역할) |
+| `results38/` | `ao_model.yaml`(Auto Ontology 기본 형식 내보내기), `mapped.yaml`, `combined.yaml`, `mapping_log.json`, `run.txt` |
+
+```bash
+uv run python 09-auto-ontology/38_mapping.py --suggest   # 이름 맞춤안 → review/mapping_suggested.yaml
+uv run python 09-auto-ontology/38_mapping.py             # 전체 (저장된 results38/ao_model.yaml 사용)
+uv run pytest -q tests/test_ao_adapter.py
+```
+
+Auto Ontology 는 세무 DB 에 **읽기 전용 역할**로 연결했다. 이 경우 내보내기의 기본 키(`pk`)가 비어 나오므로
+(PK 조회가 `information_schema` 를 써서 SELECT 권한만 있는 역할에는 제약이 보이지 않는다) 어댑터가 `pg_constraint` 에서 보강한다.
+내보내기를 새로 받으려면 Auto Ontology 에서 세무 DB 를 컴파일한 뒤 **Settings → Import / Export** 또는
+`POST /api/model/export {"format": "auto_ontology"}` 로 받아 `results38/ao_model.yaml` 을 바꾼다.

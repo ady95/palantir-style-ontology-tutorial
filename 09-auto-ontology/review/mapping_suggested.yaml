@@ -1,0 +1,34 @@
+objects: {}
+properties:
+  Customer.status: business_status
+links:
+  consultation_accountant:
+    forward_name: handled_by
+  notification_return:
+    name: tax_return_notifications
+    forward_name: tax_return
+  task_return:
+    name: tax_return_tasks
+    forward_name: tax_return
+  notification_customer:
+    name: customer_notifications
+  risk_event_customer:
+    name: customer_risk_events
+  document_submission_document_type:
+    name: submission_document_type
+    reverse_name: submissions
+  consultation_customer:
+    name: customer_consultations
+  task_customer:
+    name: customer_tasks
+  tax_return_customer:
+    name: customer_tax_returns
+  customer_segment_customer:
+    name: customer_segments
+    reverse_name: segments
+  document_submission_return:
+    name: tax_return_submissions
+    forward_name: tax_return
+    reverse_name: submissions
+  inquiry_customer:
+    name: customer_inquiries

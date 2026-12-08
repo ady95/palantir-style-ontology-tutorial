@@ -1,0 +1,154 @@
+[
+ {
+  "target": "property:Customer.status",
+  "change": "rename",
+  "before": "status",
+  "after": "business_status",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:consultation_accountant.forward_name",
+  "change": "rename",
+  "before": "accountant",
+  "after": "handled_by",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:notification_return.forward_name",
+  "change": "rename",
+  "before": "return",
+  "after": "tax_return",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:notification_return",
+  "change": "rename",
+  "before": "notification_return",
+  "after": "tax_return_notifications",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:task_return.forward_name",
+  "change": "rename",
+  "before": "return",
+  "after": "tax_return",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:task_return",
+  "change": "rename",
+  "before": "task_return",
+  "after": "tax_return_tasks",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:notification_customer",
+  "change": "rename",
+  "before": "notification_customer",
+  "after": "customer_notifications",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:risk_event_customer",
+  "change": "rename",
+  "before": "risk_event_customer",
+  "after": "customer_risk_events",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:document_submission_document_type.reverse_name",
+  "change": "rename",
+  "before": "document_submissions",
+  "after": "submissions",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:document_submission_document_type",
+  "change": "rename",
+  "before": "document_submission_document_type",
+  "after": "submission_document_type",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:consultation_customer",
+  "change": "rename",
+  "before": "consultation_customer",
+  "after": "customer_consultations",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:task_customer",
+  "change": "rename",
+  "before": "task_customer",
+  "after": "customer_tasks",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:tax_return_customer",
+  "change": "rename",
+  "before": "tax_return_customer",
+  "after": "customer_tax_returns",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:customer_segment_customer.reverse_name",
+  "change": "rename",
+  "before": "customer_segments",
+  "after": "segments",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:customer_segment_customer",
+  "change": "rename",
+  "before": "customer_segment_customer",
+  "after": "customer_segments",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:document_submission_return.forward_name",
+  "change": "rename",
+  "before": "return",
+  "after": "tax_return",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:document_submission_return.reverse_name",
+  "change": "rename",
+  "before": "document_submissions",
+  "after": "submissions",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:document_submission_return",
+  "change": "rename",
+  "before": "document_submission_return",
+  "after": "tax_return_submissions",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ },
+ {
+  "target": "link:inquiry_customer",
+  "change": "rename",
+  "before": "inquiry_customer",
+  "after": "customer_inquiries",
+  "reason": "Action·정책·상태 머신이 부르는 이름에 맞춘다 (같은 테이블·컬럼·키 쌍 확인)",
+  "by": "A001"
+ }
+]

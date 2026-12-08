@@ -1,0 +1,1439 @@
+data_layer:
+  databases:
+  - id: 5d999a5c-93fa-427f-b7c6-0310ac5c59b7
+    dialect: postgres
+    schemas:
+    - id: 5027d4bb-a408-4234-a51b-31e4d1cc54a8
+      name: public
+      database_name: taxos
+      tables:
+      - id: 5558e1e7-7144-43bf-911b-b4879f913fc8
+        name: accountants
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 7fd25e89-3245-4647-813d-11046518d590
+          name: accountant_id
+          description: The unique identifier for the accountant.
+          type: character varying
+          sample_values:
+          - A001
+          - A002
+          - A003
+          - A004
+          - A005
+          is_nullable: false
+          is_unique: true
+        - id: 2c97f04b-a592-4a25-a43f-31719f8cf910
+          name: name
+          description: The accountant's name.
+          type: character varying
+          sample_values:
+          - "\uC9C4\uC724\uC11C"
+          - "\uBC29\uD76C\uD638"
+          - "\uAD8C\uB3C4\uD558"
+          - "\uC5C4\uC2B9\uC6B0"
+          - "\uC6B0\uB098\uC9C0"
+          is_nullable: false
+          is_unique: true
+        - id: b11d5b10-d502-45b9-a0d1-609430fa048d
+          name: role
+          description: The accountant's role, such as practitioner or tax accountant.
+          type: character varying
+          sample_values:
+          - "\uC2E4\uBB34\uC790"
+          - "\uC138\uBB34\uC0AC"
+          is_nullable: false
+          is_unique: false
+        - id: 968d0003-cc63-4e49-b023-2f5247ec1361
+          name: team
+          description: The team to which the accountant belongs.
+          type: character varying
+          sample_values:
+          - "\uC138\uBB341\uD300"
+          - "\uC138\uBB342\uD300"
+          is_nullable: false
+          is_unique: false
+        - id: e2509640-ad7d-433d-9fca-760556194173
+          name: max_workload
+          description: The maximum workload assigned to the accountant.
+          type: smallint
+          sample_values:
+          - 40
+          - 60
+          is_nullable: false
+          is_unique: false
+        - id: 8a234329-2d19-4219-8b10-4fee09715597
+          name: can_approve
+          description: Indicates whether the accountant has approval authority.
+          type: boolean
+          sample_values:
+          - false
+          - true
+          is_nullable: false
+          is_unique: false
+        - id: 5ff391b1-d4f4-446d-9fcf-10bd743bcfe1
+          name: email
+          description: The accountant's email address.
+          type: character varying
+          sample_values:
+          - a001@example.com
+          - a002@example.com
+          - a003@example.com
+          - a004@example.com
+          - a005@example.com
+          is_nullable: false
+          is_unique: true
+      - id: 730e50bc-d135-41c4-a1fb-bd1b62d654a2
+        name: consultations
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 1c6a6ff5-87a2-4d9f-b545-c436b0953fc3
+          name: consultation_id
+          description: Identifier for the consultation.
+          type: character varying
+          sample_values:
+          - H00105
+          - H00375
+          - H00242
+          - H00039
+          - H00005
+          is_nullable: false
+          is_unique: true
+        - id: 7ec4a45b-9fd5-494b-9c90-4d2dcd9d587d
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values:
+          - C0116
+          - C0156
+          - C0100
+          - C0190
+          - C0152
+          is_nullable: false
+          is_unique: false
+        - id: 7dc2b533-e72f-46d5-80f6-519a4ab88e63
+          name: accountant_id
+          description: ''
+          type: character varying
+          sample_values:
+          - A002
+          - A003
+          - A006
+          - A004
+          - A001
+          is_nullable: false
+          is_unique: false
+        - id: 083ba3bd-e15a-4a7e-9180-862ef6bbaa1d
+          name: channel
+          description: Channel used for the consultation, such as in person, phone,
+            KakaoTalk, or email.
+          type: character varying
+          sample_values:
+          - "\uBC29\uBB38"
+          - "\uC804\uD654"
+          - "\uCE74\uCE74\uC624\uD1A1"
+          - "\uC774\uBA54\uC77C"
+          is_nullable: false
+          is_unique: false
+        - id: 2d404f3f-350f-453d-89de-e4da68d1958d
+          name: consulted_at
+          description: Date and time of the consultation.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: false
+          is_unique: true
+        - id: 5f8af0a6-07d4-41df-a599-1aac096a57f1
+          name: topic
+          description: Subject of the consultation.
+          type: character varying
+          sample_values:
+          - "\uACBD\uBE44 \uCC98\uB9AC \uBB38\uC758"
+          - "\uC218\uC218\uB8CC \uBB38\uC758"
+          - "\uC790\uB8CC \uC81C\uCD9C \uC9C0\uC5F0"
+          - "\uC2E0\uACE0 \uC77C\uC815 \uBB38\uC758"
+          - "\uC138\uAE08\uACC4\uC0B0\uC11C \uBC1C\uD589 \uBB38\uC758"
+          is_nullable: false
+          is_unique: false
+        - id: aab099fc-d5d9-4e02-8790-2a42d95cf7e3
+          name: summary
+          description: Summary of the consultation, including the inquiry and guidance
+            provided.
+          type: text
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+      - id: b94d0419-46b1-4d73-bf8d-b01301521b50
+        name: customers
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+          name: customer_id
+          description: The customer identifier.
+          type: character varying
+          sample_values:
+          - C0001
+          - C0002
+          - C0003
+          - C0004
+          - C0005
+          is_nullable: false
+          is_unique: true
+        - id: 9570d15f-adaa-48f4-a7a7-165fe50d19ab
+          name: company_name
+          description: The customer's company name.
+          type: character varying
+          sample_values:
+          - "\uD574\uB4E0\uC6B4\uC218"
+          - "(\uC8FC)\uC0C8\uBD04\uAC1C\uBC1C"
+          - "\uCD08\uB85D\uBCA0\uC774\uCEE4\uB9AC"
+          - "\uC740\uD558\uCEE4\uD53C"
+          - "\uB2E4\uC19C\uB85C\uC9C0\uC2A4"
+          is_nullable: false
+          is_unique: true
+        - id: 3f5aaa03-a31e-4250-80ad-f5fbdf26e7a6
+          name: representative
+          description: The name of the customer's representative.
+          type: character varying
+          sample_values:
+          - "\uAE40\uC218\uB098"
+          - "\uAD6C\uC7AC\uC9C0"
+          - "\uC8FC\uC608\uC900"
+          - "\uC5EC\uC0C1\uC218"
+          - "\uD55C\uCC44\uACBD"
+          is_nullable: false
+          is_unique: true
+        - id: 417ac0fc-e10b-4832-89d1-025263dc0e9e
+          name: business_reg_no
+          description: The customer's business registration number.
+          type: character varying
+          sample_values:
+          - 999-53-00001
+          - 999-68-00002
+          - 999-15-00003
+          - 999-57-00004
+          - 999-44-00005
+          is_nullable: false
+          is_unique: true
+        - id: b82c36ec-8a89-4c39-95ff-5be3a7695503
+          name: business_type
+          description: The customer's business type, such as individual or corporation.
+          type: character varying
+          sample_values:
+          - "\uAC1C\uC778"
+          - "\uBC95\uC778"
+          is_nullable: false
+          is_unique: false
+        - id: b938d818-ca83-45ec-91cb-c4d92f3f3bad
+          name: vat_type
+          description: The customer's VAT taxpayer classification.
+          type: character varying
+          sample_values:
+          - "\uC77C\uBC18\uACFC\uC138\uC790"
+          - "\uAC04\uC774\uACFC\uC138\uC790"
+          is_nullable: false
+          is_unique: false
+        - id: bd7376ca-70ba-46bf-bff0-70e142d02db5
+          name: industry
+          description: The industry in which the customer operates.
+          type: character varying
+          sample_values:
+          - "\uCE74\uD398"
+          - "\uC628\uB77C\uC778 \uC1FC\uD551\uBAB0"
+          - "\uBD80\uD488 \uC81C\uC870\uC5C5"
+          - "\uD559\uC6D0"
+          - "\uC74C\uC2DD\uC810\uC5C5"
+          is_nullable: false
+          is_unique: false
+        - id: 1a62d021-99c5-412c-acfb-55a18b580d69
+          name: status
+          description: The customer's business operating status.
+          type: character varying
+          sample_values:
+          - "\uC601\uC5C5"
+          - "\uD734\uC5C5"
+          - "\uD3D0\uC5C5"
+          is_nullable: false
+          is_unique: false
+        - id: a4c6ce07-3bf3-4398-865d-4e8f6c097e44
+          name: risk_level
+          description: The customer's risk level.
+          type: character varying
+          sample_values:
+          - "\uB0AE\uC74C"
+          - "\uBCF4\uD1B5"
+          - "\uB192\uC74C"
+          is_nullable: false
+          is_unique: false
+        - id: 13bf2c02-2be6-433b-8687-fc3332ec6c6b
+          name: accountant_id
+          description: ''
+          type: character varying
+          sample_values:
+          - A002
+          - A003
+          - A006
+          - A004
+          - A008
+          is_nullable: false
+          is_unique: false
+        - id: d787ea22-438c-498e-bda7-7a03b3773d10
+          name: phone
+          description: The customer's phone number.
+          type: character varying
+          sample_values:
+          - 010-0000-0001
+          - 010-0000-0002
+          - 010-0000-0003
+          - 010-0000-0004
+          - 010-0000-0005
+          is_nullable: false
+          is_unique: true
+        - id: 26502915-579b-43a2-adf0-7484f600d369
+          name: contracted_at
+          description: The date the customer was contracted.
+          type: date
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+      - id: 4f00e5df-9530-4831-aed4-c61fd88b1357
+        name: customer_segments
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: a9abdbbf-ef07-479e-a97f-1a282bca12ac
+          name: segment_id
+          description: Identifier for a segment.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 5427d363-7fbb-4ad2-9e49-b49680b7bde6
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: e5daffc4-ca07-4101-8c59-2c6f727892ec
+          name: segment
+          description: The segment associated with the record.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 4a83da21-f107-4879-8898-a19fe47f0d5a
+          name: status
+          description: The status of the record.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: f54e6b6e-f487-40a9-9e69-e60124110b42
+          name: inferred_by
+          description: The identifier of the entity that inferred the segment.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 46f9a73e-ab53-415a-a9cb-0ed323e6c9e6
+          name: evidence
+          description: The evidence supporting the segment inference.
+          type: text
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: d3fb01a3-6877-45ac-9f2b-6e474c727bd3
+          name: assigned_at
+          description: The date and time the segment was assigned.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 14585989-e5dd-4aed-933f-e8ed1a3b9515
+          name: released_at
+          description: The date and time the segment was released.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 45de5d74-3d96-4537-92e4-212e38793057
+          name: released_by
+          description: The identifier of the entity that released the segment.
+          type: character varying
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+      - id: f6ecfdab-1640-44de-88d7-edbccc840ebe
+        name: document_submissions
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 0ce839e2-7d47-4937-9d2d-0517491c951f
+          name: submission_id
+          description: The identifier for the submission.
+          type: character varying
+          sample_values:
+          - S000001
+          - S000002
+          - S000003
+          - S000004
+          - S000006
+          is_nullable: false
+          is_unique: true
+        - id: a5f4bd59-4711-4422-a71e-c7143e733613
+          name: return_id
+          description: ''
+          type: character varying
+          sample_values:
+          - R00006
+          - R00021
+          - R00024
+          - R00038
+          - R00041
+          is_nullable: false
+          is_unique: false
+        - id: 7d4a553c-be66-4f9a-815e-e0ab5cac7a31
+          name: doc_type_code
+          description: ''
+          type: character varying
+          sample_values:
+          - D01
+          - D02
+          - D03
+          - D04
+          - D05
+          is_nullable: false
+          is_unique: false
+        - id: 85b6d92c-96b1-4671-8b82-41d8a1e80324
+          name: status
+          description: The submission status, such as submitted, requested, not requested,
+            or not applicable.
+          type: character varying
+          sample_values:
+          - "\uC81C\uCD9C\uC644\uB8CC"
+          - "\uC694\uCCAD\uB428"
+          - "\uBBF8\uC694\uCCAD"
+          - "\uD574\uB2F9\uC5C6\uC74C"
+          is_nullable: false
+          is_unique: false
+        - id: 1f49e30a-f61e-40a8-a6fd-7aebd6131fc9
+          name: requested_at
+          description: The date the submission was requested.
+          type: date
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 0784a3b5-7374-4e5e-9284-37bc5b9f42bc
+          name: submitted_at
+          description: The date the submission was submitted.
+          type: date
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+      - id: 335d5b74-8312-459b-b544-2aa6200848c6
+        name: document_types
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 40d8ace6-6ee4-4b5c-9a4f-11a513994564
+          name: doc_type_code
+          description: The code identifying the document type.
+          type: character varying
+          sample_values:
+          - D01
+          - D02
+          - D03
+          - D04
+          - D05
+          is_nullable: false
+          is_unique: true
+        - id: 8138e640-bac9-47c1-8d72-eb65fb3fac80
+          name: doc_name
+          description: The name of the document type.
+          type: character varying
+          sample_values:
+          - "\uB9E4\uCD9C \uC138\uAE08\uACC4\uC0B0\uC11C \uB0B4\uC5ED"
+          - "\uB9E4\uC785 \uC138\uAE08\uACC4\uC0B0\uC11C \uB0B4\uC5ED"
+          - "\uC2E0\uC6A9\uCE74\uB4DC\xB7\uD604\uAE08\uC601\uC218\uC99D \uB9E4\uCD9C\
+            \ \uB0B4\uC5ED"
+          - "\uC0AC\uC5C5\uC6A9 \uC2E0\uC6A9\uCE74\uB4DC \uC0AC\uC6A9\uB0B4\uC5ED"
+          - "\uBC95\uC778 \uD1B5\uC7A5 \uAC70\uB798\uB0B4\uC5ED"
+          is_nullable: false
+          is_unique: true
+        - id: 2a913395-e9a4-4c96-853b-10fed1e030ce
+          name: for_general
+          description: Indicates whether the document type applies to general taxpayers.
+          type: boolean
+          sample_values:
+          - true
+          - false
+          is_nullable: false
+          is_unique: false
+        - id: f688c63e-1099-4934-879f-d0ba4b679f0c
+          name: for_simplified
+          description: Indicates whether the document type applies to simplified taxpayers.
+          type: boolean
+          sample_values:
+          - true
+          - false
+          is_nullable: false
+          is_unique: false
+        - id: ab55dcaf-83c0-4109-b0b1-72afde45d28c
+          name: for_corporation
+          description: Indicates whether the document type applies to corporations.
+          type: boolean
+          sample_values:
+          - true
+          is_nullable: false
+          is_unique: false
+      - id: 88cd9f9e-7f9b-4e62-bc0a-dc52bef6c873
+        name: inquiries
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: e2d1095a-6aa5-406c-9ce5-ff124ffe87de
+          name: inquiry_id
+          description: The unique identifier for the inquiry.
+          type: character varying
+          sample_values:
+          - Q00001
+          - Q00002
+          - Q00003
+          - Q00004
+          - Q00005
+          is_nullable: false
+          is_unique: true
+        - id: f992402c-f2f5-4e03-8899-37895383f309
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values:
+          - C0002
+          - C0010
+          - C0014
+          - C0008
+          - C0004
+          is_nullable: false
+          is_unique: false
+        - id: f6cd641e-fe2e-4662-8243-76dafc1e3950
+          name: channel
+          description: The channel through which the inquiry was received.
+          type: character varying
+          sample_values:
+          - "\uCE74\uCE74\uC624\uD1A1"
+          - "\uC774\uBA54\uC77C"
+          - "\uD648\uD398\uC774\uC9C0"
+          - "\uC804\uD654"
+          is_nullable: false
+          is_unique: false
+        - id: c1fedb17-a3fe-4e7b-b4b7-92d38e52e774
+          name: received_at
+          description: The date and time the inquiry was received.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: false
+          is_unique: true
+        - id: 156ee98e-34e5-4812-ad91-c5ce21349e7a
+          name: question
+          description: The text of the question submitted in the inquiry.
+          type: text
+          sample_values:
+          - "\uC544\uC9C1 \uC548 \uB0B8 \uC790\uB8CC\uAC00 \uC788\uB098\uC694? \uC788\
+            \uC73C\uBA74 \uBAA9\uB85D \uC54C\uB824 \uC8FC\uC138\uC694."
+          - "\uCE74\uB4DC \uB9E4\uCD9C \uB0B4\uC5ED\uC740 \uC5B4\uB514\uC11C \uBC1B\
+            \uC544\uC11C \uBCF4\uB0B4\uBA74 \uB3FC\uC694?"
+          - "\uC774\uBC88 \uC2E0\uACE0 \uB9C8\uAC10\uC774 \uC5B8\uC81C\uC778\uAC00\
+            \uC694?"
+          - "\uC790\uB8CC \uC694\uCCAD \uBC1B\uC558\uB294\uB370, \uB9E4\uC785 \uC138\
+            \uAE08\uACC4\uC0B0\uC11C\uB294 \uC5B4\uB5BB\uAC8C \uBF51\uB098\uC694?"
+          is_nullable: false
+          is_unique: true
+        - id: ebb39b56-1556-49d5-b1cd-68580e9755c7
+          name: category
+          description: The category of the inquiry.
+          type: character varying
+          sample_values:
+          - "\uC790\uB8CC\uC81C\uCD9C"
+          - "\uD734\uD3D0\uC5C5"
+          - "\uC2E0\uACE0\uC77C\uC815"
+          - "\uC138\uAE08\uACC4\uC0B0"
+          - "\uAE30\uD0C0"
+          is_nullable: false
+          is_unique: false
+        - id: ca099722-94e0-47bd-bf5a-1945854d327e
+          name: status
+          description: The current status of the inquiry.
+          type: character varying
+          sample_values:
+          - "\uC811\uC218"
+          is_nullable: false
+          is_unique: false
+        - id: 34722da7-1411-4e5e-90ce-d384ff555239
+          name: answer
+          description: The text of the answer to the inquiry.
+          type: text
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 5f6759ba-afe1-42f2-aa92-8c0ee70a4518
+          name: answered_by
+          description: The person who answered the inquiry.
+          type: character varying
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 6fc4cc67-ce7f-410f-acc4-92f4c221e323
+          name: answered_at
+          description: The date and time the inquiry was answered.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 2813d0d3-d5e8-4b17-ab8d-c931ae43f877
+          name: escalation
+          description: Information about the escalation of the inquiry.
+          type: text
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+      - id: f7a03a6b-1b82-4dbc-b825-7e931c835ba5
+        name: notifications
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 3ed82907-ab40-49a7-b3fc-5dca5f39566f
+          name: notification_id
+          description: The identifier of the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 9b14f577-434c-495f-89a8-f11b80116718
+          name: event_id
+          description: The identifier of the event.
+          type: bigint
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 0ef49061-869f-4f8a-9069-3ffdbf2663de
+          name: event_type
+          description: The type of event associated with the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: ef3fecf2-9fea-4838-9ca3-fab77f929688
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: b6d91262-a926-44da-b1d8-65d20adf55e9
+          name: return_id
+          description: ''
+          type: character varying
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 403170f4-e5df-425e-820b-296447d82331
+          name: channel
+          description: The channel used to deliver the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 776788af-5b18-4b2c-8151-4a69752c1b0b
+          name: recipient
+          description: The intended recipient of the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 27006035-6f66-4407-a67f-910d5120daaf
+          name: status
+          description: The status of the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 7d7a7784-7bfb-42bc-b011-0b77e621c8d5
+          name: external_id
+          description: An external identifier associated with the notification.
+          type: character varying
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+        - id: 3832987d-2196-4e2d-83d7-db008613ba83
+          name: attempts
+          description: The number of notification delivery attempts.
+          type: integer
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: d6a10450-bdcf-4fcb-845f-1b84e07cc614
+          name: sent_at
+          description: The date and time the notification was sent.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 64c0a1cb-ab62-4734-8f0e-6ab14b0bb1c5
+          name: detail
+          description: Additional details about the notification.
+          type: text
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+      - id: a28bfe30-aeea-41fb-a571-56523f32a7a8
+        name: risk_events
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 94f2687a-9cb9-4afe-9fc8-891c134d3ed9
+          name: event_id
+          description: The unique identifier for the event.
+          type: character varying
+          sample_values:
+          - E0001
+          - E0002
+          - E0003
+          - E0004
+          - E0005
+          is_nullable: false
+          is_unique: true
+        - id: 9f5adc1e-de61-46ed-b16c-f3277e0c899f
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values:
+          - C0008
+          - C0011
+          - C0013
+          - C0058
+          - C0099
+          is_nullable: false
+          is_unique: false
+        - id: ae60471e-20a5-42bb-8aee-b239a207fd87
+          name: event_type
+          description: The category of event, such as a late filing, penalty assessment,
+            delayed document submission, or loss of contact.
+          type: character varying
+          sample_values:
+          - "\uAE30\uD55C\uD6C4\uC2E0\uACE0"
+          - "\uAC00\uC0B0\uC138\uBD80\uACFC"
+          - "\uC790\uB8CC\uC9C0\uC5F0\uC81C\uCD9C"
+          - "\uC5F0\uB77D\uB450\uC808"
+          is_nullable: false
+          is_unique: false
+        - id: 3ffad991-8aea-477c-a5ce-9bb68125cd88
+          name: occurred_at
+          description: The date the event occurred.
+          type: date
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: ecb8f574-2729-4412-bd27-d0d98143353b
+          name: note
+          description: A text note describing the event and its relevant details.
+          type: text
+          sample_values:
+          - "\uBB34\uC2E0\uACE0\xB7\uB0A9\uBD80\uC9C0\uC5F0 \uAC00\uC0B0\uC138"
+          - "2026-1\uAE30 \uBD80\uAC00\uAC00\uCE58\uC138 \uAE30\uD55C \uD6C4 \uC2E0\
+            \uACE0"
+          - "2025-2\uAE30 \uBD80\uAC00\uAC00\uCE58\uC138 \uAE30\uD55C \uD6C4 \uC2E0\
+            \uACE0"
+          - "2025-2\uAE30 \uC790\uB8CC\uB97C \uAE30\uD55C \uC9C1\uC804\uC5D0 \uC81C\
+            \uCD9C"
+          - "2026-1\uAE30 \uC790\uB8CC\uB97C \uAE30\uD55C \uC9C1\uC804\uC5D0 \uC81C\
+            \uCD9C"
+          is_nullable: true
+          is_unique: false
+      - id: e28e82de-cc03-4de5-993c-2d89fc7c7aea
+        name: tasks
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: fa0c4397-54d5-408d-8670-801b1bad01e3
+          name: task_id
+          description: The unique identifier for the task.
+          type: character varying
+          sample_values:
+          - T00001
+          - T00002
+          - T00003
+          - T00004
+          - T00005
+          is_nullable: false
+          is_unique: true
+        - id: 528def2c-9f37-4f8c-ad9e-561efc9a314c
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values:
+          - C0001
+          - C0003
+          - C0005
+          - C0006
+          - C0007
+          is_nullable: false
+          is_unique: false
+        - id: 9efb018b-dcca-4501-ad26-fccfaa5e2d48
+          name: return_id
+          description: ''
+          type: character varying
+          sample_values:
+          - R00001
+          - R00002
+          - R00003
+          - R00004
+          - R00005
+          is_nullable: true
+          is_unique: true
+        - id: b401e9a2-6cac-4dc2-9f8d-4c5f7104eb21
+          name: task_type
+          description: The category of task, such as reviewing a filing or requesting
+            documents.
+          type: character varying
+          sample_values:
+          - "\uC2E0\uACE0\uC11C\uAC80\uD1A0"
+          - "\uC790\uB8CC\uC694\uCCAD"
+          is_nullable: false
+          is_unique: false
+        - id: 57243205-eb1c-468a-a331-85ccb623fcb5
+          name: assignee_id
+          description: ''
+          type: character varying
+          sample_values:
+          - A001
+          - A005
+          - A002
+          - A003
+          - A004
+          is_nullable: false
+          is_unique: false
+        - id: 119b9d25-be39-47fd-80b2-f7ff73aaba33
+          name: status
+          description: The current status of the task, such as completed, in progress,
+            or pending.
+          type: character varying
+          sample_values:
+          - "\uC644\uB8CC"
+          - "\uC9C4\uD589\uC911"
+          - "\uB300\uAE30"
+          is_nullable: false
+          is_unique: false
+        - id: 8c2ef782-ee99-4546-ab2a-c675a186a424
+          name: due_date
+          description: The date by which the task is due.
+          type: date
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: d5f5bd98-b61f-4a48-a5f2-fa520a67b81b
+          name: created_by
+          description: The person or source that created the task.
+          type: character varying
+          sample_values:
+          - human
+          is_nullable: false
+          is_unique: false
+        - id: d450cd57-0b98-435b-9d29-c4d7e05332b7
+          name: created_at
+          description: The date and time when the task was created.
+          type: timestamp without time zone
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 537cd234-c02e-4af2-97b1-db3ae9e56ab4
+          name: note
+          description: Additional details about the task, such as the documents requested.
+          type: text
+          sample_values:
+          - "\uC694\uCCAD \uC790\uB8CC: \uB9E4\uCD9C \uC138\uAE08\uACC4\uC0B0\uC11C\
+            \ \uB0B4\uC5ED"
+          - "\uC694\uCCAD \uC790\uB8CC: \uB9E4\uC785 \uC138\uAE08\uACC4\uC0B0\uC11C\
+            \ \uB0B4\uC5ED"
+          - "\uC694\uCCAD \uC790\uB8CC: \uC2E0\uC6A9\uCE74\uB4DC\xB7\uD604\uAE08\uC601\
+            \uC218\uC99D \uB9E4\uCD9C \uB0B4\uC5ED"
+          - "\uC694\uCCAD \uC790\uB8CC: \uC0AC\uC5C5\uC6A9 \uC2E0\uC6A9\uCE74\uB4DC\
+            \ \uC0AC\uC6A9\uB0B4\uC5ED"
+          is_nullable: true
+          is_unique: false
+      - id: fedc5986-32ed-4af1-8f6d-3c46b7973100
+        name: tax_returns
+        description: ''
+        pk: []
+        type: base table
+        columns:
+        - id: 34525501-ddc2-42d3-9153-a219ef0c7ffd
+          name: return_id
+          description: The unique identifier for the tax return.
+          type: character varying
+          sample_values:
+          - R00001
+          - R00002
+          - R00003
+          - R00004
+          - R00005
+          is_nullable: false
+          is_unique: true
+        - id: 4cf08a42-b237-47ed-be4c-97d3aa2ad7a7
+          name: customer_id
+          description: ''
+          type: character varying
+          sample_values:
+          - C0001
+          - C0002
+          - C0003
+          - C0004
+          - C0005
+          is_nullable: false
+          is_unique: false
+        - id: c01e4aad-8cea-45e3-88a7-d27f7d356c3c
+          name: tax_kind
+          description: The type of tax return, such as a final value-added tax return.
+          type: character varying
+          sample_values:
+          - "\uBD80\uAC00\uAC00\uCE58\uC138 \uD655\uC815\uC2E0\uACE0"
+          is_nullable: false
+          is_unique: false
+        - id: d8e67cc3-311b-4f7c-8e4e-fc9d31f288d0
+          name: period
+          description: The tax period covered by the return.
+          type: character varying
+          sample_values:
+          - "2025-2\uAE30"
+          - "2026-1\uAE30"
+          - "2026-2\uAE30"
+          - "2025\uB144"
+          - "2026\uB144"
+          is_nullable: false
+          is_unique: false
+        - id: fa53c264-3c39-4647-ac83-c8ad0b15b524
+          name: due_date
+          description: The date by which the tax return is due.
+          type: date
+          sample_values: []
+          is_nullable: false
+          is_unique: false
+        - id: 1ae040d7-ed8b-4807-8ad9-1501acbfc12e
+          name: status
+          description: The current filing status of the tax return.
+          type: character varying
+          sample_values:
+          - "\uC2E0\uACE0\uC644\uB8CC"
+          - "\uC790\uB8CC\uC218\uC9D1\uC911"
+          - "\uAC80\uD1A0\uC911"
+          - "\uAE30\uD55C\uD6C4\uC2E0\uACE0"
+          is_nullable: false
+          is_unique: false
+        - id: fb008014-7f3e-4786-bf33-7caf7c167781
+          name: filed_at
+          description: The date the tax return was filed.
+          type: date
+          sample_values: []
+          is_nullable: true
+          is_unique: false
+  foreign_keys:
+  - source_column_id: 7dc2b533-e72f-46d5-80f6-519a4ab88e63
+    target_column_id: 7fd25e89-3245-4647-813d-11046518d590
+  - source_column_id: 57243205-eb1c-468a-a331-85ccb623fcb5
+    target_column_id: 7fd25e89-3245-4647-813d-11046518d590
+  - source_column_id: b6d91262-a926-44da-b1d8-65d20adf55e9
+    target_column_id: 34525501-ddc2-42d3-9153-a219ef0c7ffd
+  - source_column_id: 9efb018b-dcca-4501-ad26-fccfaa5e2d48
+    target_column_id: 34525501-ddc2-42d3-9153-a219ef0c7ffd
+  - source_column_id: ef3fecf2-9fea-4838-9ca3-fab77f929688
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: 9f5adc1e-de61-46ed-b16c-f3277e0c899f
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: 7d4a553c-be66-4f9a-815e-e0ab5cac7a31
+    target_column_id: 40d8ace6-6ee4-4b5c-9a4f-11a513994564
+  - source_column_id: 7ec4a45b-9fd5-494b-9c90-4d2dcd9d587d
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: 528def2c-9f37-4f8c-ad9e-561efc9a314c
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: 13bf2c02-2be6-433b-8687-fc3332ec6c6b
+    target_column_id: 7fd25e89-3245-4647-813d-11046518d590
+  - source_column_id: 4cf08a42-b237-47ed-be4c-97d3aa2ad7a7
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: 5427d363-7fbb-4ad2-9e49-b49680b7bde6
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  - source_column_id: a5f4bd59-4711-4422-a71e-c7143e733613
+    target_column_id: 34525501-ddc2-42d3-9153-a219ef0c7ffd
+  - source_column_id: f992402c-f2f5-4e03-8899-37895383f309
+    target_column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+  joins: []
+semantic_layer:
+  terms:
+  - id: 43cd7e41-0a10-43dd-a98d-045a0813fb20
+    name: Accountant
+    description: An accountant and their role, team, workload capacity, approval authority,
+      and contact information.
+    represents:
+    - 5558e1e7-7144-43bf-911b-b4879f913fc8
+    columns_attributes:
+    - id: 057b0d46-c5ea-41e0-85a9-f79064f09f84
+      name: Email
+      description: The email address used to contact the accountant.
+      column_id: 5ff391b1-d4f4-446d-9fcf-10bd743bcfe1
+    - id: 0f8c795f-a034-423c-97c7-1d3673017fe4
+      name: Accountant ID
+      description: Identifies the accountant associated with consultations and customers
+        or assigned tasks.
+      column_id: 7fd25e89-3245-4647-813d-11046518d590
+    - id: 40d6d1d2-32ea-4fb3-9ee5-4623b1c93c51
+      name: Can Approve
+      description: Whether the accountant is authorized to approve.
+      column_id: 8a234329-2d19-4219-8b10-4fee09715597
+    - id: 41fa06c0-79e5-4e28-a1e5-e91a2d1dc008
+      name: Maximum Workload
+      description: The upper limit on the workload that can be assigned to the accountant.
+      column_id: e2509640-ad7d-433d-9fca-760556194173
+    - id: 4c010968-a0dc-4fcc-b175-c99a35ecff4c
+      name: Role
+      description: "The accountant\u2019s professional role, such as practitioner\
+        \ or tax accountant."
+      column_id: b11d5b10-d502-45b9-a0d1-609430fa048d
+    - id: 558e4b2c-99ab-47d1-ac5d-cfec023afefe
+      name: Team
+      description: The business team the accountant is part of.
+      column_id: 968d0003-cc63-4e49-b023-2f5247ec1361
+    - id: f1843d21-a763-44f7-88fc-e1fd0c4795ab
+      name: Name
+      description: "The accountant\u2019s personal name."
+      column_id: 2c97f04b-a592-4a25-a43f-31719f8cf910
+  - id: ef6bc2b2-ef15-4eca-bf7e-ab1d05d4ddeb
+    name: Consultation
+    description: An interaction in which an inquiry is discussed and guidance is provided.
+    represents:
+    - 730e50bc-d135-41c4-a1fb-bd1b62d654a2
+    columns_attributes:
+    - id: 118f8e4b-aaf5-4de5-a1d2-d8d3190390aa
+      name: Consultation Date And Time
+      description: Records when the consultation occurred, in YYYY-MM-DD HH:MM:SS
+        format.
+      column_id: 2d404f3f-350f-453d-89de-e4da68d1958d
+    - id: 439166c8-f38a-4281-95f7-c0f6ab393d32
+      name: Summary
+      description: Summarizes the inquiry discussed and the guidance given during
+        the consultation.
+      column_id: aab099fc-d5d9-4e02-8790-2a42d95cf7e3
+    - id: 6e7d399b-d429-459a-9a29-b85faea827c8
+      name: Channel
+      description: Indicates how the consultation took place, such as in person, by
+        phone, through KakaoTalk, or by email.
+      column_id: 083ba3bd-e15a-4a7e-9180-862ef6bbaa1d
+    - id: 96c9abea-dfb4-4030-9d64-43be39dd9098
+      name: Consultation ID
+      description: Uniquely identifies a consultation.
+      column_id: 1c6a6ff5-87a2-4d9f-b545-c436b0953fc3
+    - id: a0edc633-3bce-4e7f-a5d9-6e8e8938981f
+      name: Topic
+      description: Describes the inquiry subject discussed during the consultation.
+      column_id: 5f8af0a6-07d4-41df-a599-1aac096a57f1
+  - id: bfecae2d-fa70-4304-a277-1fbe3a8c19b0
+    name: Customer
+    description: A customer and their business, contact, risk, and contract details.
+    represents:
+    - b94d0419-46b1-4d73-bf8d-b01301521b50
+    columns_attributes:
+    - id: 1221271d-ee1d-4782-918a-95620fe8dddd
+      name: Business Status
+      description: "Indicates whether the customer\u2019s business is operating, suspended,\
+        \ or closed."
+      column_id: 1a62d021-99c5-412c-acfb-55a18b580d69
+    - id: 1d1d4d4e-a7fe-4de1-8b56-a1057dee4444
+      name: Business Registration Number
+      description: "The registration number assigned to the customer\u2019s business,\
+        \ shown in a 3-2-5 digit format."
+      column_id: 417ac0fc-e10b-4832-89d1-025263dc0e9e
+    - id: 30ec2a36-3370-46aa-837e-145fd0442f7e
+      name: Risk Level
+      description: "Indicates the customer\u2019s assessed risk category, such as\
+        \ low, medium, or high."
+      column_id: a4c6ce07-3bf3-4398-865d-4e8f6c097e44
+    - id: 4587b69a-c8bf-43ee-af23-3495adfbd161
+      name: VAT Type
+      description: "Classifies the customer\u2019s VAT taxpayer status, such as general\
+        \ or simplified taxation."
+      column_id: b938d818-ca83-45ec-91cb-c4d92f3f3bad
+    - id: 4b7984d4-b6d5-4620-84d7-0c08d6ca9408
+      name: Industry
+      description: "The sector in which the customer\u2019s business operates, such\
+        \ as a caf\xE9 or manufacturing."
+      column_id: bd7376ca-70ba-46bf-bff0-70e142d02db5
+    - id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+      name: Customer ID
+      description: Identifies the customer associated with consultations, segments,
+        inquiries, notifications, and risk events.
+      column_id: bc28f3ee-1cf6-4c00-ae47-32466406b76f
+    - id: 82d52f93-7793-4c9d-99df-f2f47ba7e0d3
+      name: Contract Date
+      description: The date the customer entered into a contract, in YYYY-MM-DD format.
+      column_id: 26502915-579b-43a2-adf0-7484f600d369
+    - id: 9db52954-e836-49fa-95a5-5f2e66ba2fbb
+      name: Company Name
+      description: "The name under which the customer\u2019s business is known."
+      column_id: 9570d15f-adaa-48f4-a7a7-165fe50d19ab
+    - id: c0da238f-3e13-445b-be94-92d341746f40
+      name: Phone Number
+      description: A telephone contact number for the customer, shown in a 3-4-4 digit
+        format.
+      column_id: d787ea22-438c-498e-bda7-7a03b3773d10
+    - id: ced5433a-dacb-4b4c-b9e8-786c89142036
+      name: Representative
+      description: "The person representing the customer\u2019s business."
+      column_id: 3f5aaa03-a31e-4250-80ad-f5fbdf26e7a6
+    - id: df4a6b3b-f2dd-41b9-9ce3-9b8186b5efb1
+      name: Business Type
+      description: "Classifies the customer\u2019s business as an individual or corporation."
+      column_id: b82c36ec-8a89-4c39-95ff-5be3a7695503
+  - id: b5c8fded-fc54-44dd-bc62-7f6471436a60
+    name: Customer Segment
+    description: A customer segment assignment, including its inference evidence and
+      lifecycle status.
+    represents:
+    - 4f00e5df-9530-4831-aed4-c61fd88b1357
+    columns_attributes:
+    - id: 01c9cd4a-943a-46d3-bde1-1a02ad34958e
+      name: Released By
+      description: Identifies the entity that released the customer segment.
+      column_id: 45de5d74-3d96-4537-92e4-212e38793057
+    - id: 07a53bb6-6fb3-48d4-9e58-b1c6504c5653
+      name: Released At
+      description: Records when the customer segment was released.
+      column_id: 14585989-e5dd-4aed-933f-e8ed1a3b9515
+    - id: 79fa72f0-270e-443a-9323-ab20e9dda57a
+      name: segmentId
+      description: Uniquely identifies the customer segment associated with the assignment.
+      column_id: a9abdbbf-ef07-479e-a97f-1a282bca12ac
+    - id: 936b494b-15dc-48f0-afe0-2f63727f8e19
+      name: Status
+      description: Indicates the lifecycle state of the customer segment assignment.
+      column_id: 4a83da21-f107-4879-8898-a19fe47f0d5a
+    - id: a0ecf0a2-3fa0-469a-b465-d12fd617206b
+      name: Assigned At
+      description: Records when the customer segment was assigned.
+      column_id: d3fb01a3-6877-45ac-9f2b-6e474c727bd3
+    - id: a42a469e-ce48-4699-82af-8a76ace6ddd9
+      name: Evidence
+      description: Records the information supporting the inferred customer segment.
+      column_id: 46f9a73e-ab53-415a-a9cb-0ed323e6c9e6
+    - id: c4601fa5-504a-41f8-9232-eea30b20ad51
+      name: Segment
+      description: Names the customer segment assigned in the record.
+      column_id: e5daffc4-ca07-4101-8c59-2c6f727892ec
+    - id: f357b014-475b-4ebf-8063-f15a32d34954
+      name: Inferred By
+      description: Identifies the entity that inferred the customer segment.
+      column_id: f54e6b6e-f487-40a9-9e69-e60124110b42
+  - id: c6a7ba88-2c47-4214-bc6c-16acd7a03037
+    name: Document Submission
+    description: A document submission and its request and submission status.
+    represents:
+    - f6ecfdab-1640-44de-88d7-edbccc840ebe
+    columns_attributes:
+    - id: 67747056-66c2-4b7d-bf18-9468cab7d8dd
+      name: Requested Date
+      description: Records when the document was requested, in YYYY-MM-DD format.
+      column_id: 1f49e30a-f61e-40a8-a6fd-7aebd6131fc9
+    - id: ceb848c9-a391-4ab5-bbc7-703e03ad05a3
+      name: Status
+      description: Indicates whether the document is submitted, requested, not requested,
+        or not applicable.
+      column_id: 85b6d92c-96b1-4671-8b82-41d8a1e80324
+    - id: d12e1475-2a21-4d77-a9ce-9ebbda6c79af
+      name: Submission ID
+      description: Identifies a document submission.
+      column_id: 0ce839e2-7d47-4937-9d2d-0517491c951f
+    - id: dd365946-ae60-4a4f-a74d-55f8a263581f
+      name: Submitted Date
+      description: Records when the document was submitted, in YYYY-MM-DD format.
+      column_id: 0784a3b5-7374-4e5e-9284-37bc5b9f42bc
+  - id: d6795b00-4b47-440d-8cc5-18278f93ea5e
+    name: Document Type
+    description: A category of document and the taxpayer groups to which it applies.
+    represents:
+    - 335d5b74-8312-459b-b544-2aa6200848c6
+    columns_attributes:
+    - id: 236d0ffe-5f7d-4320-9116-40f22f770005
+      name: Applies To Corporations
+      description: Indicates whether the document category is applicable to corporations.
+      column_id: ab55dcaf-83c0-4109-b0b1-72afde45d28c
+    - id: 6558bc08-7fa2-4b44-83a2-763b8b62be7a
+      name: Document Type Code
+      description: Identifies the document category associated with a submission,
+        using codes such as D01.
+      column_id: 40d8ace6-6ee4-4b5c-9a4f-11a513994564
+    - id: 7ac511a6-3c20-454d-b7a8-67106d65b5ca
+      name: Applies To Simplified Taxpayers
+      description: Indicates whether the document category is applicable to simplified
+        taxpayers.
+      column_id: f688c63e-1099-4934-879f-d0ba4b679f0c
+    - id: 9a28e9d9-f99b-4066-8c03-23e378f69969
+      name: Applies To General Taxpayers
+      description: Indicates whether the document category is applicable to general
+        taxpayers.
+      column_id: 2a913395-e9a4-4c96-853b-10fed1e030ce
+    - id: ca24e68a-5671-487a-b6ba-e1bdc38327cf
+      name: Document Type Name
+      description: Provides the business label for the document category, such as
+        sales tax invoice details.
+      column_id: 8138e640-bac9-47c1-8d72-eb65fb3fac80
+  - id: a9830d95-4447-439e-b388-14bf8dc2496a
+    name: Inquiry
+    description: A question received through a channel, including its status, answer,
+      and escalation details.
+    represents:
+    - 88cd9f9e-7f9b-4e62-bc0a-dc52bef6c873
+    columns_attributes:
+    - id: 1875d242-6390-4c5c-83be-a13716f7da42
+      name: Answered By
+      description: Identifies the person who provided the response.
+      column_id: 5f6759ba-afe1-42f2-aa92-8c0ee70a4518
+    - id: 40799418-6416-45cf-88c8-0c4ca078bded
+      name: Answer
+      description: Contains the response provided to the inquiry.
+      column_id: 34722da7-1411-4e5e-90ce-d384ff555239
+    - id: 83b770f9-3579-4a98-8de7-08bdb1c6812b
+      name: Status
+      description: Indicates the inquiry's current stage, such as received.
+      column_id: ca099722-94e0-47bd-bf5a-1945854d327e
+    - id: 8fe4bbc3-3f9c-41ec-9e3c-3ce9162377d6
+      name: Inquiry ID
+      description: Uniquely identifies an inquiry.
+      column_id: e2d1095a-6aa5-406c-9ce5-ff124ffe87de
+    - id: 96a3113d-cf0c-46be-9663-4ffa4533f100
+      name: Category
+      description: Classifies the inquiry by subject, such as document submission,
+        filing schedules, or tax calculations.
+      column_id: ebb39b56-1556-49d5-b1cd-68580e9755c7
+    - id: b766f22d-b013-4f9e-ad2c-aface0c9b9c7
+      name: Channel
+      description: Indicates how the question was received, such as by email, telephone,
+        website, or KakaoTalk.
+      column_id: f6cd641e-fe2e-4662-8243-76dafc1e3950
+    - id: d0c465fb-f5cd-4205-9c3c-0ef227ba6c00
+      name: Question
+      description: Contains the question submitted by the inquirer.
+      column_id: 156ee98e-34e5-4812-ad91-c5ce21349e7a
+    - id: e50948ab-10d2-4a62-8139-55e12a5ca78f
+      name: Escalation
+      description: Contains details about the inquiry's escalation.
+      column_id: 2813d0d3-d5e8-4b17-ab8d-c931ae43f877
+    - id: f6c1e299-5c66-425f-a0b6-934cfb8893ca
+      name: Answered At
+      description: Records when the response was provided.
+      column_id: 6fc4cc67-ce7f-410f-acc4-92f4c221e323
+    - id: fb4c3b30-ebba-45d9-996c-ffbc7325536a
+      name: Received At
+      description: Records when the question arrived, in YYYY-MM-DD HH:MM:SS format.
+      column_id: c1fedb17-a3fe-4e7b-b4b7-92d38e52e774
+  - id: 42338848-f243-4cb3-9d79-95646b999b9b
+    name: Notification
+    description: A message generated for an event and delivered to a recipient through
+      a specified channel.
+    represents:
+    - f7a03a6b-1b82-4dbc-b825-7e931c835ba5
+    columns_attributes:
+    - id: 0acf86bd-d6ac-4081-a8c0-8a7fd8f48da3
+      name: Status
+      description: Indicates the notification's current status.
+      column_id: 27006035-6f66-4407-a67f-910d5120daaf
+    - id: 0e62eba5-b62a-4e0b-b3e8-c980067df4ae
+      name: Detail
+      description: Provides additional information about the notification.
+      column_id: 64c0a1cb-ab62-4734-8f0e-6ab14b0bb1c5
+    - id: 2f96bec4-47f5-4438-ba4e-dd5ace9bfe21
+      name: Event Type
+      description: Classifies the event associated with the notification.
+      column_id: 0ef49061-869f-4f8a-9069-3ffdbf2663de
+    - id: 3b144ebb-3042-42d7-ade0-feaacf383f6f
+      name: Delivery Attempts
+      description: Counts the attempts made to deliver the notification.
+      column_id: 3832987d-2196-4e2d-83d7-db008613ba83
+    - id: 697c3c99-83c7-43e3-8267-5b71f9a31390
+      name: Recipient
+      description: Identifies the intended recipient of the message.
+      column_id: 776788af-5b18-4b2c-8151-4a69752c1b0b
+    - id: 8e53c27c-1c2b-4a34-964c-a16d7d272bd7
+      name: Sent At
+      description: Records the date and time the notification was sent.
+      column_id: d6a10450-bdcf-4fcb-845f-1b84e07cc614
+    - id: 94044f61-be17-4486-a85d-1e7f82b14e33
+      name: External ID
+      description: Identifies the notification using an external identifier.
+      column_id: 7d7a7784-7bfb-42bc-b011-0b77e621c8d5
+    - id: d6c1ca7f-eeba-4608-8c7d-a69f53e95ff9
+      name: Channel
+      description: Specifies the delivery method used for the notification.
+      column_id: 403170f4-e5df-425e-820b-296447d82331
+    - id: ded39fcf-1042-42b0-834e-6300795c1e4a
+      name: Notification ID
+      description: Uniquely identifies the notification.
+      column_id: 3ed82907-ab40-49a7-b3fc-5dca5f39566f
+    - id: f093015d-cb45-4b15-a32b-9739f4ca2897
+      name: eventId
+      description: Identifies the event that generated the notification.
+      column_id: 9b14f577-434c-495f-89a8-f11b80116718
+  - id: baf6cbc1-8534-462d-b076-aff8a9b5e33f
+    name: Risk Event
+    description: An event relevant to risk, such as a late filing, penalty assessment,
+      delayed document submission, or loss of contact.
+    represents:
+    - a28bfe30-aeea-41fb-a571-56523f32a7a8
+    columns_attributes:
+    - id: 5d8d9711-7a63-4722-9b3c-2f557ba987a3
+      name: Event Note
+      description: Provides additional context about the risk event and its circumstances.
+      column_id: ecb8f574-2729-4412-bd27-d0d98143353b
+    - id: 68a21750-9ed6-40d9-b235-fd2efe36ad54
+      name: Event ID
+      description: Identifies a specific risk event.
+      column_id: 94f2687a-9cb9-4afe-9fc8-891c134d3ed9
+    - id: 9364112c-5e56-4ef2-98e3-f24264b383d7
+      name: Event Type
+      description: Classifies the risk event, such as a late filing or penalty assessment.
+      column_id: ae60471e-20a5-42bb-8aee-b239a207fd87
+    - id: b8e685ce-d168-4d91-bd70-291655dc5ffc
+      name: Occurrence Date
+      description: Records when the risk event occurred, in YYYY-MM-DD format.
+      column_id: 3ffad991-8aea-477c-a5ce-9bb68125cd88
+  - id: eb3521d4-1992-4047-b285-6871510b0b7a
+    name: Task
+    description: A unit of work to be completed, including its status, due date, and
+      creation details.
+    represents:
+    - e28e82de-cc03-4de5-993c-2d89fc7c7aea
+    columns_attributes:
+    - id: 1d4fea46-9619-4814-becb-ac5bc22ad6dc
+      name: Note
+      description: Provides supplemental task information, such as details of requested
+        documents.
+      column_id: 537cd234-c02e-4af2-97b1-db3ae9e56ab4
+    - id: 213a91bf-bd1d-4b6f-8b47-37391d9e3694
+      name: Due Date
+      description: Specifies the task's deadline in YYYY-MM-DD format.
+      column_id: 8c2ef782-ee99-4546-ab2a-c675a186a424
+    - id: 2d21e094-0ded-45c1-920b-273d09d1c1d2
+      name: Task Type
+      description: Classifies the work involved, such as reviewing a filing or requesting
+        documents.
+      column_id: b401e9a2-6cac-4dc2-9f8d-4c5f7104eb21
+    - id: 59c6f2b3-f89b-4010-be1a-81800fbd1e8f
+      name: Task ID
+      description: Uniquely identifies a task.
+      column_id: fa0c4397-54d5-408d-8670-801b1bad01e3
+    - id: 8526679d-c13f-4cfd-a58f-535229db546b
+      name: Created By
+      description: Identifies the person or source that created the task.
+      column_id: d5f5bd98-b61f-4a48-a5f2-fa520a67b81b
+    - id: 8b9fa3a0-05f9-40ae-924b-f29652b2c9b2
+      name: Status
+      description: Indicates the task's current progress, such as pending, in progress,
+        or completed.
+      column_id: 119b9d25-be39-47fd-80b2-f7ff73aaba33
+    - id: c46cf2bb-c520-432e-9b57-a245b72058ad
+      name: Created At
+      description: Records when the task was created, in YYYY-MM-DD HH:MM:SS format.
+      column_id: d450cd57-0b98-435b-9d29-c4d7e05332b7
+  - id: f44719b7-95de-499f-aec2-f1b85e3a7f71
+    name: Tax Return
+    description: A tax filing for a specific tax type and period, including its due
+      date and filing status.
+    represents:
+    - fedc5986-32ed-4af1-8f6d-3c46b7973100
+    columns_attributes:
+    - id: 065a3698-7f39-48dd-bcd9-8c300959b218
+      name: Filed Date
+      description: Records when the filing was submitted, in YYYY-MM-DD format.
+      column_id: fb008014-7f3e-4786-bf33-7caf7c167781
+    - id: 1ff70c56-819e-485f-bfd0-80736c207849
+      name: Tax Period
+      description: Specifies the tax period covered by the filing, such as a year
+        or a numbered period within a year.
+      column_id: d8e67cc3-311b-4f7c-8e4e-fc9d31f288d0
+    - id: 5eb6395d-3acd-4a64-adec-aa92021d08d0
+      name: Return ID
+      description: Identifies the tax filing associated with document submissions,
+        notifications, and tasks.
+      column_id: 34525501-ddc2-42d3-9153-a219ef0c7ffd
+    - id: 791e2468-0c54-4a74-b850-78d6515755d9
+      name: Tax Kind
+      description: Categorizes the filing by tax and return type, such as a final
+        value-added tax return.
+      column_id: c01e4aad-8cea-45e3-88a7-d27f7d356c3c
+    - id: 99ff658a-9bac-4128-8bff-59bd82d92059
+      name: Due Date
+      description: Specifies the filing deadline in YYYY-MM-DD format.
+      column_id: fa53c264-3c39-4647-ac83-c8ad0b15b524
+    - id: d5059181-85a6-4e57-bd35-2cd4d5409125
+      name: Filing Status
+      description: Indicates the filing's current progress or status, such as completed,
+        collecting documents, under review, or filed late.
+      column_id: 1ae040d7-ed8b-4807-8ad9-1501acbfc12e
+  semantic_fks:
+  - column_attribute_id: 5eb6395d-3acd-4a64-adec-aa92021d08d0
+    column_id: 9efb018b-dcca-4501-ad26-fccfaa5e2d48
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: 9f5adc1e-de61-46ed-b16c-f3277e0c899f
+    use_in_join_paths: true
+  - column_attribute_id: 5eb6395d-3acd-4a64-adec-aa92021d08d0
+    column_id: b6d91262-a926-44da-b1d8-65d20adf55e9
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: 528def2c-9f37-4f8c-ad9e-561efc9a314c
+    use_in_join_paths: true
+  - column_attribute_id: 0f8c795f-a034-423c-97c7-1d3673017fe4
+    column_id: 57243205-eb1c-468a-a331-85ccb623fcb5
+    use_in_join_paths: true
+  - column_attribute_id: 6558bc08-7fa2-4b44-83a2-763b8b62be7a
+    column_id: 7d4a553c-be66-4f9a-815e-e0ab5cac7a31
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: 5427d363-7fbb-4ad2-9e49-b49680b7bde6
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: ef3fecf2-9fea-4838-9ca3-fab77f929688
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: f992402c-f2f5-4e03-8899-37895383f309
+    use_in_join_paths: true
+  - column_attribute_id: 0f8c795f-a034-423c-97c7-1d3673017fe4
+    column_id: 13bf2c02-2be6-433b-8687-fc3332ec6c6b
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: 4cf08a42-b237-47ed-be4c-97d3aa2ad7a7
+    use_in_join_paths: true
+  - column_attribute_id: 0f8c795f-a034-423c-97c7-1d3673017fe4
+    column_id: 7dc2b533-e72f-46d5-80f6-519a4ab88e63
+    use_in_join_paths: true
+  - column_attribute_id: 5eb6395d-3acd-4a64-adec-aa92021d08d0
+    column_id: a5f4bd59-4711-4422-a71e-c7143e733613
+    use_in_join_paths: true
+  - column_attribute_id: 7c3c8cb9-edfe-4f4e-82fa-81fef41ead62
+    column_id: 7ec4a45b-9fd5-494b-9c90-4d2dcd9d587d
+    use_in_join_paths: true
+  sql_attributes:
+    manual: []
+    table: []
+    sql: []
+    bridge_table: []
+  custom_analyses: []
+zones: []

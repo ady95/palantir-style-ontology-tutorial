@@ -1,0 +1,81 @@
+
+========================================================================
+1. Auto Ontology 의미 모델 — results38/ao_model.yaml
+========================================================================
+  테이블 11 · 컬럼 91 · 용어 11 · 외래키 선언 14 (의미 외래키로 다시 확인 14) / 추론만 0 · 지표 SQL 0 · 기본 키가 있는 테이블 0
+    Accountant                   → accountants
+    Consultation                 → consultations
+    Customer                     → customers
+    Customer Segment             → customer_segments
+    Document Submission          → document_submissions
+    Document Type                → document_types
+    Inquiry                      → inquiries
+    Notification                 → notifications
+    Risk Event                   → risk_events
+    Task                         → tasks
+    Tax Return                   → tax_returns
+
+========================================================================
+2. 변환 — 어댑터 (enum·기본 키는 DB 제약으로 보강)
+========================================================================
+  {'object_types': 11, 'properties': 91, 'link_types': 14, 'function_candidates': 0, 'notes': {'pk': 11, 'enum': 2}} · CHECK 에서 읽은 enum 20개 · 기본 키 제약 11개
+    [pk] Accountant: 내보내기에 기본 키가 없어 DB 제약에서 보강 (accountant_id)
+    [enum] Accountant.team: 표본 값이 몇 가지뿐 (세무1팀, 세무2팀) — enum 후보지만 표본만으로는 허용 값 전체를 알 수 없음
+    [pk] Consultation: 내보내기에 기본 키가 없어 DB 제약에서 보강 (consultation_id)
+    [pk] Customer: 내보내기에 기본 키가 없어 DB 제약에서 보강 (customer_id)
+    [pk] CustomerSegment: 내보내기에 기본 키가 없어 DB 제약에서 보강 (segment_id)
+    [pk] DocumentSubmission: 내보내기에 기본 키가 없어 DB 제약에서 보강 (submission_id)
+    [pk] DocumentType: 내보내기에 기본 키가 없어 DB 제약에서 보강 (doc_type_code)
+    [pk] Inquiry: 내보내기에 기본 키가 없어 DB 제약에서 보강 (inquiry_id)
+    [pk] Notification: 내보내기에 기본 키가 없어 DB 제약에서 보강 (notification_id)
+    [pk] RiskEvent: 내보내기에 기본 키가 없어 DB 제약에서 보강 (event_id)
+    [pk] Task: 내보내기에 기본 키가 없어 DB 제약에서 보강 (task_id)
+    [enum] Task.note: 표본 값이 몇 가지뿐 (요청 자료: 매출 세금계산서 내역, 요청 자료: 매입 세금계산서 내역, 요청 자료: 신용카드·현금영수증 매출 내역, 요청 자료: 사업용 신용카드 사용내역) — enum 후보지만 표본만으로는 허용 값 전체를 알 수 없음
+    [pk] TaxReturn: 내보내기에 기본 키가 없어 DB 제약에서 보강 (return_id)
+  검증기 (객체 모델만): 오류 0
+
+========================================================================
+3. 손으로 쓴 세무 정의와 비교 — 이름 맞춤 전
+========================================================================
+  객체   11/11 (같은 이름 11, 같은 기본 키 11)
+  속성   91/91 (같은 이름 90, 같은 타입 91, 같은 필수 여부 85, enum 값 일치 20/20)
+  링크   14/14 (같은 끝 이름 8)
+    - Customer.business_status: 이름이 다름 (status)
+    - 링크 tax_return_notifications: 끝 이름이 다름 (return/notifications / 정의 notifications/tax_return)
+    - 링크 tax_return_submissions: 끝 이름이 다름 (return/document_submissions / 정의 submissions/tax_return)
+    - 링크 submission_document_type: 끝 이름이 다름 (document_type/document_submissions / 정의 document_type/submissions)
+    - 링크 consultation_accountant: 끝 이름이 다름 (accountant/consultations / 정의 handled_by/consultations)
+    - 링크 tax_return_tasks: 끝 이름이 다름 (return/tasks / 정의 tasks/tax_return)
+    - 링크 customer_segments: 끝 이름이 다름 (customer/customer_segments / 정의 segments/customer)
+
+========================================================================
+4. 운영 계층을 그대로 붙이면
+========================================================================
+  검증기 오류 16
+    [ERROR] actions.request_missing_documents.preconditions[1].field: 'Customer' 에 'business_status' 속성 또는 링크가 없습니다 (경로: customer.business_status)
+    [ERROR] actions.request_missing_documents.preconditions[2].some.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.request_missing_documents.edits[0].update_linked: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.complete_filing.preconditions[0].none.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.record_document_submission.preconditions[0].field: 'DocumentSubmission' 에 'tax_return' 링크가 없습니다 (경로: tax_return.status)
+    [ERROR] actions.start_review.preconditions[0].some.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.start_review.preconditions[2].none.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.file_late.preconditions[0].none.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.cancel_document_request.preconditions[1].some.link: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+    [ERROR] actions.cancel_document_request.edits[0].update_linked: 'TaxReturn' 에 링크 'submissions' 가 없습니다
+
+========================================================================
+5. 이름 맞춤 — review/mapping_review.yaml
+========================================================================
+  검토자 A001 · 수정 기록 19건 {'property': 1, 'link': 18}
+  맞춤안 중 채택하지 않은 항목 {'objects': 0, 'properties': 0, 'links': 0}
+  객체   11/11 (같은 이름 11, 같은 기본 키 11)
+  속성   91/91 (같은 이름 91, 같은 타입 91, 같은 필수 여부 85, enum 값 일치 20/20)
+  링크   14/14 (같은 끝 이름 14)
+
+========================================================================
+6. 관문 — 결합한 정의
+========================================================================
+  검증기       오류 0, 경고 0
+  DB 대조      오류 0
+  판단 비교    Action 15/16 · 판단 일치 1266/1266 (100.0%) · 변경 일치 39/39
+    대상 객체가 없어 재지 않은 Action: release_segment
