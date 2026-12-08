@@ -54,12 +54,14 @@ MiniOnto 의 객체 모델로 옮기고, 손으로 쓴 세무 정의(v0.8.0)의 
 |---|---|
 | [`ao_adapter.py`](ao_adapter.py) | 변환(용어 → 객체, 컬럼 → 속성, 외래키 → 링크), DB 제약으로 enum·기본 키 보강, 비교·이름 맞춤안·결합 |
 | [`38_mapping.py`](38_mapping.py) | 의미 모델 → 변환 → 비교 → 결합 시도 → 이름 맞춤 → 관문(검증기·DB 대조·판단 비교, 항상 롤백) |
+| [`38_guarantees.py`](38_guarantees.py) | 결합한 정의로 39장 엔진 보장 측정을 다시 돌려 세무 정의와 나란히 비교 (롤백, 동시 요청 제외) |
 | [`review/mapping_review.yaml`](review/mapping_review.yaml) | 이름 맞춤 검토 기록 (세무사 A001, 저자가 전문가 역할) |
-| `results38/` | `ao_model.yaml`(Auto Ontology 기본 형식 내보내기), `mapped.yaml`, `combined.yaml`, `mapping_log.json`, `run.txt` |
+| `results38/` | `ao_model.yaml`(Auto Ontology 기본 형식 내보내기), `mapped.yaml`, `combined.yaml`, `mapping_log.json`, `run.txt`, `guarantees.json` |
 
 ```bash
 uv run python 09-auto-ontology/38_mapping.py --suggest   # 이름 맞춤안 → review/mapping_suggested.yaml
 uv run python 09-auto-ontology/38_mapping.py             # 전체 (저장된 results38/ao_model.yaml 사용)
+uv run python 09-auto-ontology/38_guarantees.py          # 결합한 정의의 엔진 보장 (39장 측정)
 uv run pytest -q tests/test_ao_adapter.py
 ```
 

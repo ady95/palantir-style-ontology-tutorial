@@ -1,0 +1,111 @@
+{
+ "targets": 8,
+ "reference": {
+  "domain": "taxos",
+  "actions": 16,
+  "actors": [
+   "세무사(human)",
+   "실무자(human)",
+   "AI비서(agent)",
+   "시스템(system)"
+  ],
+  "tables": 11,
+  "metrics": {
+   "all": {
+    "attempts": 480,
+    "check_apply_same": 480,
+    "request_logged": 480,
+    "not_executed": 387,
+    "not_executed_unchanged": 387
+   },
+   "status": {
+    "completed": 93,
+    "denied": 290,
+    "rejected": 97
+   },
+   "exec": {
+    "completed": 93,
+    "rows_changed": 143,
+    "rows_logged": 143,
+    "rows_logged_not_changed": 0,
+    "replay_ok": 93
+   },
+   "role": {
+    "attempts": 264,
+    "blocked": 264,
+    "status:denied": 264
+   },
+   "state": {
+    "attempts": 50,
+    "blocked": 50,
+    "status:rejected": 48,
+    "status:denied": 2
+   }
+  },
+  "latency_ms": {
+   "check_pass_p50": 3.13,
+   "check_pass_p95": 7.89,
+   "check_blocked_p50": 0.05,
+   "check_blocked_p95": 14.07,
+   "apply_pass_p50": 18.67,
+   "apply_pass_p95": 27.37,
+   "apply_blocked_p50": 6.89,
+   "apply_blocked_p95": 20.45
+  },
+  "failures": []
+ },
+ "combined": {
+  "domain": "taxos",
+  "actions": 16,
+  "actors": [
+   "세무사(human)",
+   "실무자(human)",
+   "AI비서(agent)",
+   "시스템(system)"
+  ],
+  "tables": 11,
+  "metrics": {
+   "all": {
+    "attempts": 480,
+    "check_apply_same": 480,
+    "request_logged": 480,
+    "not_executed": 387,
+    "not_executed_unchanged": 387
+   },
+   "status": {
+    "completed": 93,
+    "denied": 290,
+    "rejected": 97
+   },
+   "exec": {
+    "completed": 93,
+    "rows_changed": 143,
+    "rows_logged": 143,
+    "rows_logged_not_changed": 0,
+    "replay_ok": 93
+   },
+   "role": {
+    "attempts": 264,
+    "blocked": 264,
+    "status:denied": 264
+   },
+   "state": {
+    "attempts": 50,
+    "blocked": 50,
+    "status:rejected": 48,
+    "status:denied": 2
+   }
+  },
+  "latency_ms": {
+   "check_pass_p50": 2.75,
+   "check_pass_p95": 8.27,
+   "check_blocked_p50": 0.05,
+   "check_blocked_p95": 11.86,
+   "apply_pass_p50": 16.68,
+   "apply_pass_p95": 28.03,
+   "apply_blocked_p50": 6.01,
+   "apply_blocked_p95": 17.77
+  },
+  "failures": []
+ }
+}
