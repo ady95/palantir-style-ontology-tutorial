@@ -20,7 +20,6 @@ import time
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 from minionto import OntologyClient  # noqa: E402
 

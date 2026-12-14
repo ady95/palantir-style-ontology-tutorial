@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import b_rdf
 from minionto import OntologyClient
-from minionto.reasoning import infer, sync_segments
+from segments import infer, sync_segments
 from minionto.semantic import Mapping, export_rdf
 
 SYSTEM_ACTOR = {"id": "reasoner", "role": "시스템", "type": "system"}

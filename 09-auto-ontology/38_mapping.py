@@ -66,8 +66,7 @@ def judge_all(taxos: OntologyClient, data: dict) -> dict:
     rows = {}
     with taxos.conn.transaction(force_rollback=True):
         taxos.actions.ensure_tables()
-        c = OntologyClient(Ontology.model_validate(data), base_dir=TAXOS.parent, today=TODAY)
-        c._conn = taxos.conn
+        c = OntologyClient(Ontology.model_validate(data), base_dir=TAXOS.parent, today=TODAY, conn=taxos.db)
         for name, act in taxos.onto.actions.items():
             if taxos.objects(act.target).first() is None:      # 대상 객체가 아직 없는 Action 은 잴 표본이 없다
                 rows[name] = {"comparable": False, "empty": True}

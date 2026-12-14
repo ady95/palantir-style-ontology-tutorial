@@ -11,14 +11,14 @@ from pathlib import Path
 import pytest
 
 ENGINE = Path(__file__).resolve().parent.parent / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 pytest.importorskip("langgraph")
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
 from minionto import OntologyClient  # noqa: E402
-from minionto.workflow import REQ, FilingRiskWorkflow, check_note, check_summary, config, interrupts  # noqa: E402
+sys.path.insert(0, str(ENGINE.parent / "08-tax-os-project"))
+from workflow import REQ, FilingRiskWorkflow, check_note, check_summary, config, interrupts  # noqa: E402
 
 TAXOS = ENGINE / "ontologies" / "taxos" / "ontology.yaml"
 AS_OF = "2027-01-18"

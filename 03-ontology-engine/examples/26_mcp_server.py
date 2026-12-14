@@ -22,7 +22,6 @@ import time
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 from dotenv import load_dotenv  # noqa: E402
 from mcp import Client  # noqa: E402

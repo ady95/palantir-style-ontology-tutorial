@@ -22,11 +22,23 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ENGINE = ROOT / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 sys.path.insert(0, str(HERE))
 
+import minionto  # noqa: E402
 from minionto.loader import load  # noqa: E402
 from smoke import DOMAINS, path_of, vocabulary  # noqa: E402
+
+ENGINE_SRC = Path(minionto.__file__).resolve().parent        # 설치된 엔진 패키지 (예전: 03-ontology-engine/minionto)
+
+
+def engine_files() -> list[Path]:
+    """엔진 패키지의 Python 모듈 (하위 패키지 backends/ 포함)"""
+    return sorted(f for f in ENGINE_SRC.rglob("*.py") if "__pycache__" not in f.parts)
+
+
+def engine_name(f: Path) -> str:
+    return f.relative_to(ENGINE_SRC).as_posix()
+
 
 APPS = {"taxos": ["08-tax-os-project", "06-hybrid-ontology"], "northwind": ["07-northwind-project"],
         "maintenance": []}
@@ -60,7 +72,7 @@ def files(paths: list[str], exts=(".py", ".yaml", ".sql", ".ttl")) -> list[Path]
 
 # ---------------------------------------------------------------------- 1. 코드 비중
 def code_share() -> dict:
-    eng = {f.name: code_lines(f) for f in sorted((ENGINE / "minionto").glob("*.py"))}
+    eng = {engine_name(f): code_lines(f) for f in engine_files()}
     dom = {}
     for d in DOMAINS:
         odir = ENGINE / "ontologies" / d
@@ -122,7 +134,7 @@ def traces() -> dict:
     """모듈마다 도메인 이름이 나오는 줄 수와 이름 (도메인별)"""
     terms = domain_terms()
     out = {}
-    for f in sorted((ENGINE / "minionto").glob("*.py")):
+    for f in engine_files():
         hits, lines = defaultdict(set), set()
         for lineno, text in code_texts(f):
             for d, ts in terms.items():
@@ -131,7 +143,7 @@ def traces() -> dict:
                         hits[d].add(t)
                         lines.add(lineno)
         if hits:
-            out[f.name] = {"lines": len(lines), "terms": {d: sorted(v) for d, v in hits.items()}}
+            out[engine_name(f)] = {"lines": len(lines), "terms": {d: sorted(v) for d, v in hits.items()}}
     return out
 
 
@@ -177,7 +189,7 @@ def main() -> int:
 
     print("1. 코드 비중 (빈 줄·주석 제외 줄 수)")
     total_engine = sum(share["engine"].values())
-    print(f"  범용 엔진 minionto/: {total_engine:,}줄 ({len(share['engine'])}개 모듈)")
+    print(f"  범용 엔진 minionto {minionto.__version__}: {total_engine:,}줄 ({len(share['engine'])}개 모듈)")
     print(f"  {'도메인':12s} {'정의(YAML)':>10s} {'도메인 코드':>10s} {'데이터 스키마':>12s} {'응용':>8s}")
     for d, v in share["domains"].items():
         print(f"  {d:12s} {v['정의(YAML)']:10,d} {v['도메인 코드']:10,d} {v['데이터 스키마']:12,d} {v['응용']:8,d}")

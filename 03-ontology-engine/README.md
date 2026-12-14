@@ -5,6 +5,14 @@
 
 > MiniOnto와 그 YAML 문법은 이 책의 자체 설계입니다. 팔란티어 공식 문법이나 내부 구현이 아닙니다.
 
+엔진은 이 저장소에 들어 있지 않고, 따로 배포하는 [minionto](https://github.com/ady95/minionto) 패키지를 설치해 씁니다(`uv sync` 가 `pyproject.toml` 에 적힌 태그로 설치). 이 폴더에는 도메인 정의와 장별 예제만 있습니다. 엔진 코드를 읽으려면 패키지 저장소의 `src/minionto/` 를 보거나, 설치된 위치를 확인합니다.
+
+```bash
+uv run python -c "import minionto; print(minionto.__version__, minionto.__file__)"
+```
+
+> 태그 `pre-package` 까지(`ch20` … `ch39.1`, `pre-package`)의 코드는 엔진을 `03-ontology-engine/minionto/` 에 담고 있습니다. 그 태그를 받으면 패키지 대신 그 폴더의 엔진이 실행됩니다.
+
 ## 진행 현황
 
 | 장 | 구성 요소 | 상태 |
@@ -41,35 +49,44 @@
 
 ## 구조
 
+### 엔진 모듈과 장 (패키지 `src/minionto/`)
+
+```text
+├── metamodel.py          # DSL 문법 = Pydantic 모델
+├── schema.py             # 링크 색인, 경로 해석 (customer.accountant.max_workload)
+├── validator.py          # 참조 무결성 검사
+├── db.py                 # 실제 PostgreSQL 스키마 대조
+├── query.py              # 조건식 → SQL 컴파일러 (경로 → JOIN, some/none → EXISTS)   [17장]
+├── objects.py            # OntologyClient · ObjectSet · OntoObject                    [17장]
+├── functions.py          # Function Engine: 구현 로드, 입력 변환, 출력 계약 검사      [18장]
+├── actions.py            # Action Engine: 권한→조건→승인→변경→Outbox·감사 (한 트랜잭션) [18장]
+├── registry.py           # Ontology Registry: 버전 등록·비교(diff)·활성화·롤백             [19장]
+├── describe.py           # 공개 메타데이터 (물리 매핑을 숨긴 API·SDK·에이전트용 설명)     [19장]
+├── api.py                # FastAPI: 객체·링크·Function·Action·승인 엔드포인트              [19장]
+├── sdk.py                # 원격 클라이언트 (httpx 만 사용, 로컬 ObjectSet 과 같은 모양)    [19장]
+├── codegen.py            # SDK Generator: 메타데이터 → 타입 있는 Python SDK               [19장]
+├── states.py             # 상태 머신: 전이 규칙 조회, Mermaid 다이어그램                   [20장]
+├── auth.py               # 인증: JWT 발급·검증(JwtAuth), 개발용 키(ApiKeyAuth), scope        [21장]
+├── policy.py             # 권한 정책: 행·속성 정책 집행, 판단 기록                         [21장]
+├── outbox.py             # 아웃박스 발송 작업자: 재시도·순서·SKIP LOCKED·dead               [23장]
+├── audit.py              # 감사 로그: 객체 이력·실행 추적·완전성 점검·운영 지표             [24장]
+├── subscriptions.py      # 이벤트 구독: check() 후 시스템 실행자로 Action, 재처리          [24장]
+├── agent.py              # AI 에이전트 인터페이스: 컨텍스트·도구 정의·도구 실행(AgentSession) [25장]
+├── llm.py                # OpenAI 호환 API 도구 호출 루프 (run_agent · run_mcp_agent)     [25·26장]
+├── mcp_server.py         # MCP 서버: JWT 인증, scope 별 도구, DB 세션(SessionStore)        [26장]
+├── semantic.py           # OWL ↔ 운영형 매핑: 검증·공리 확인·RDF 내보내기·정의 초안       [29장]
+├── reasoning.py          # OWL-RL 추론: 정의 클래스 소속과 근거 (분류 반영은 06-hybrid-ontology/segments.py) [30장]
+├── loader.py, cli.py
+backends/                 # DB 마다 달라지는 부분: 연결·트랜잭션·잠금·엔진 테이블·오류 분류 (PostgreSQL · SQLite)
+sqlbuild.py               # SQL 조립과 방언(Dialect)
+```
+
+장 표시는 책에서 그 모듈을 처음 다루는 장입니다. 27장의 업무 그래프는 세무 응용이라 `08-tax-os-project/workflow.py` 로 옮겼습니다.
+
+### 이 폴더
+
 ```text
 03-ontology-engine/
-├── minionto/                 # 범용 엔진 (도메인 코드 없음)
-│   ├── metamodel.py          # DSL 문법 = Pydantic 모델
-│   ├── schema.py             # 링크 색인, 경로 해석 (customer.accountant.max_workload)
-│   ├── validator.py          # 참조 무결성 검사
-│   ├── db.py                 # 실제 PostgreSQL 스키마 대조
-│   ├── query.py              # 조건식 → SQL 컴파일러 (경로 → JOIN, some/none → EXISTS)   [17장]
-│   ├── objects.py            # OntologyClient · ObjectSet · OntoObject                    [17장]
-│   ├── functions.py          # Function Engine: 구현 로드, 입력 변환, 출력 계약 검사      [18장]
-│   ├── actions.py            # Action Engine: 권한→조건→승인→변경→Outbox·감사 (한 트랜잭션) [18장]
-│   ├── registry.py           # Ontology Registry: 버전 등록·비교(diff)·활성화·롤백             [19장]
-│   ├── describe.py           # 공개 메타데이터 (물리 매핑을 숨긴 API·SDK·에이전트용 설명)     [19장]
-│   ├── api.py                # FastAPI: 객체·링크·Function·Action·승인 엔드포인트              [19장]
-│   ├── sdk.py                # 원격 클라이언트 (httpx 만 사용, 로컬 ObjectSet 과 같은 모양)    [19장]
-│   ├── codegen.py            # SDK Generator: 메타데이터 → 타입 있는 Python SDK               [19장]
-│   ├── states.py             # 상태 머신: 전이 규칙 조회, Mermaid 다이어그램                   [20장]
-│   ├── auth.py               # 인증: JWT 발급·검증(JwtAuth), 개발용 키(ApiKeyAuth), scope        [21장]
-│   ├── policy.py             # 권한 정책: 행·속성 정책 집행, 판단 기록                         [21장]
-│   ├── outbox.py             # 아웃박스 발송 작업자: 재시도·순서·SKIP LOCKED·dead               [23장]
-│   ├── audit.py              # 감사 로그: 객체 이력·실행 추적·완전성 점검·운영 지표             [24장]
-│   ├── subscriptions.py      # 이벤트 구독: check() 후 시스템 실행자로 Action, 재처리          [24장]
-│   ├── agent.py              # AI 에이전트 인터페이스: 컨텍스트·도구 정의·도구 실행(AgentSession) [25장]
-│   ├── llm.py                # OpenAI 호환 API 도구 호출 루프 (run_agent · run_mcp_agent)     [25·26장]
-│   ├── mcp_server.py         # MCP 서버: JWT 인증, scope 별 도구, DB 세션(SessionStore)        [26장]
-│   ├── workflow.py           # LangGraph 업무 그래프: 신고 지연 위험 고객 처리, 중단·재개      [27장]
-│   ├── semantic.py           # OWL ↔ 운영형 매핑: 검증·공리 확인·RDF 내보내기·정의 초안       [29장]
-│   ├── reasoning.py          # OWL-RL 추론 → 고객 분류 동기화 (시스템 Action)                 [30장]
-│   ├── loader.py, cli.py
 ├── examples/17_object_link_engine.py   # PART 2 SPARQL 질문을 엔진으로 다시 풀기
 ├── examples/17_compare_sparql.py       # SPARQL(RDF 그래프)과 엔진(운영 DB)의 결과 ID 집합 대조
 ├── examples/18_function_action_engine.py  # Action 실행·거부·승인 시나리오 (기본은 롤백)
@@ -683,12 +700,12 @@ uv run python examples/26_mcp_server.py --llm    # MCP 호스트 (반복: --repe
 
 ```bash
 # 실행 — 승인 대기에서 멈춘다. 그래프 상태는 DB(minionto.checkpoints 등)에 남는다
-uv run python -m minionto workflow run ontologies/taxos/ontology.yaml --task W1 --today 2027-01-18 [--llm]
+uv run python ../08-tax-os-project/workflow.py run --task W1 --today 2027-01-18 [--llm]
 uv run python -m minionto approvals list ontologies/taxos/ontology.yaml
 uv run python -m minionto approvals decide ontologies/taxos/ontology.yaml <승인ID> --actor A001,세무사,human [--reject]
 # 다른 프로세스에서 이어 가기 — 승인 결과는 엔진의 승인 기록에서 읽는다 (--stop: 더 기다리지 않고 보고)
-uv run python -m minionto workflow resume ontologies/taxos/ontology.yaml --task W1 [--llm] [--stop]
-uv run python -m minionto workflow show ontologies/taxos/ontology.yaml --task W1
+uv run python ../08-tax-os-project/workflow.py resume --task W1 [--llm] [--stop]
+uv run python ../08-tax-os-project/workflow.py show --task W1
 ```
 
 | 누가 정하나 | 무엇을 |

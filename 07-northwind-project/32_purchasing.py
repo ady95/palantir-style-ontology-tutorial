@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 sys.path.insert(0, str(HERE))
 
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402

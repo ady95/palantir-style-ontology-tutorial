@@ -42,8 +42,8 @@ def qa_tests(taxos: OntologyClient, draft_data: dict, qa: list[dict], actions: d
     to_gold = {i: d2g[a] for i, a in to_draft.items() if a in d2g}
     with taxos.conn.transaction(force_rollback=True):
         taxos.actions.ensure_tables()
-        draft_c = OntologyClient(Ontology.model_validate(draft_data), base_dir=TAXOS.parent, today=TODAY)
-        draft_c._conn = taxos.conn
+        draft_c = OntologyClient(Ontology.model_validate(draft_data), base_dir=TAXOS.parent, today=TODAY,
+                                 conn=taxos.db)
         on_draft = run_tests(draft_c, tests, to_draft, lambda a: test_params(draft_c, a))
         on_gold = run_tests(taxos, tests, to_gold, lambda a: test_params(taxos, a))
     return on_draft, on_gold

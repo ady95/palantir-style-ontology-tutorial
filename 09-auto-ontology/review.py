@@ -247,8 +247,7 @@ def gate(data: dict, entries: dict[str, dict], qa: list[dict], review: Review | 
     # 5·6. 샌드박스와 Q/A 테스트 — 같은 연결, 항상 롤백
     with client.conn.transaction(force_rollback=True):
         client.actions.ensure_tables()
-        c = OntologyClient(onto, base_dir=TAXOS.parent, today=client.today)
-        c._conn = client.conn
+        c = OntologyClient(onto, base_dir=TAXOS.parent, today=client.today, conn=client.db)
         params = (lambda a: test_params(c, a))
         checks.append(sandbox(c, names, params, list(ACTOR_OF.values())))
         tests = build_tests(qa)

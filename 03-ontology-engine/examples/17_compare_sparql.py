@@ -13,7 +13,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-sys.path.insert(0, str(HERE.parents[1]))                              # minionto
 sys.path.insert(0, str(HERE.parents[2] / "01-traditional-ontology"))  # PART 2 common
 
 from common import AS_OF, CURRENT_DUE, load_all  # noqa: E402

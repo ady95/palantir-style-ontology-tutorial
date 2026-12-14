@@ -37,7 +37,6 @@ import psycopg
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE = ROOT / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from minionto import OntologyClient  # noqa: E402
 from minionto.db import database_url  # noqa: E402

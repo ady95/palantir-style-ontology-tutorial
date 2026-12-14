@@ -25,7 +25,6 @@ from pathlib import Path
 import yaml
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 warnings.filterwarnings("ignore", message="Using `httpx` with")   # Starlette 의 향후 변경 예고 (실습과 무관)
 from fastapi.testclient import TestClient  # noqa: E402

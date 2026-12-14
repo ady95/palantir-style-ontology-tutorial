@@ -22,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ENGINE = ROOT / "03-ontology-engine"
-for p in (ENGINE, ENGINE / "examples", HERE):
+for p in (ENGINE / "examples", ROOT / "06-hybrid-ontology", HERE):
     sys.path.insert(0, str(p))
 
 from dotenv import load_dotenv  # noqa: E402
@@ -34,9 +34,9 @@ from consult import Knowledge, LLMResponder, TemplateResponder, handle, open_inq
 from minionto import OntologyClient  # noqa: E402
 from minionto.agent import AgentSession  # noqa: E402
 from minionto.audit import AuditLog  # noqa: E402
-from minionto.reasoning import infer, sync_segments  # noqa: E402
+from segments import infer, sync_segments  # noqa: E402
 from minionto.semantic import Mapping  # noqa: E402
-from minionto.workflow import FilingRiskWorkflow, LLMWriter, TemplateWriter, config, interrupts  # noqa: E402
+from workflow import FilingRiskWorkflow, LLMWriter, TemplateWriter, config, interrupts  # noqa: E402
 from mock_notifier import create_mock_notifier  # noqa: E402
 
 TAXOS = ENGINE / "ontologies" / "taxos" / "ontology.yaml"

@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-for p in (ROOT / "03-ontology-engine", ROOT / "01-traditional-ontology", HERE):
+for p in (ROOT / "01-traditional-ontology", ROOT / "06-hybrid-ontology", HERE):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 

@@ -26,19 +26,19 @@ PostgreSQL + Python 기반 오픈소스로 직접 구현하고 AI 에이전트�
 | 디렉터리 | 내용 | 장 |
 |---|---|---|
 | `01-traditional-ontology/` | RDF·OWL·SPARQL·SHACL 실습 | PART 2 (5~8장) |
-| `03-ontology-engine/minionto/` | 범용 Mini Ontology Engine (MiniOnto) — 메타모델·YAML DSL·검증기·Object/Link·Function/Action Engine·Registry/API/SDK·상태 머신·인증·권한 정책·승인·멱등성·Outbox·감사 로그·에이전트 인터페이스·MCP 서버·LangGraph 업무 그래프 | 16~27장 |
 | `03-ontology-engine/examples/` | 장별 실행 예제 (`17_*.py` ~ `27_*.py`) | 17~27장 |
 | `03-ontology-engine/ontologies/` | 도메인 정의 (taxos · northwind · maintenance) | 16장~ |
-| `06-hybrid-ontology/` | Semantic + Operational 하이브리드 (매핑, 추론과 업무 규칙 결합) | 29~30장 |
+| `06-hybrid-ontology/` | Semantic + Operational 하이브리드 (매핑, 추론과 업무 규칙 결합, 고객 분류 반영 `segments.py`) | 29~30장 |
 | `07-northwind-project/` | Northwind 기반 주문·재고 관리 (발주 업무) | 32장 |
-| `08-tax-os-project/` | 세무 업무 자동화 (합성 데이터, 업무 규칙 목록, 상담·신고) | 33~34장 |
+| `08-tax-os-project/` | 세무 업무 자동화 (합성 데이터, 업무 규칙 목록, 상담·신고), 신고 지연 위험 업무 그래프 `workflow.py`(27장) | 27·33~34장 |
 | `09-auto-ontology/` | Operational Ontology 자동 생성 (업무 문서에서 규칙·Action 추출, Q/A 기반 생성과 전문가 검증·등록 관문) | 36~37장 |
 | `10-benchmarks/` | PoC·비교 실험 — 같은 질문 네 방식(RAG·그래프·SQL·온톨로지) `qa_comparison/`, 에이전트 비교 `agent_comparison/`, 방식별 비교 `approach_comparison/`, 재사용성 `reuse/`, 엔진 보장 전수 측정 `guarantees/`, 결과 종합 `summary.py` | 3·28·31·35·39장 |
 | `datasets/` | 공개·합성 실습 데이터 | |
 | `tests/` | 통합 테스트 | |
 
-권한·승인·감사(PART 5)와 MCP·LangGraph 연동(PART 6)은 별도 디렉터리가 아니라 엔진(`minionto/`)의 모듈로 들어 있습니다.
-장마다 태그(`ch20` … `ch39.1`)가 있어 그 장을 쓸 때의 코드로 돌아갈 수 있습니다.
+범용 엔진 MiniOnto(메타모델·YAML DSL·검증기·Object/Link·Function/Action Engine·Registry/API/SDK·상태 머신·인증·권한 정책·승인·멱등성·Outbox·감사 로그·에이전트 인터페이스·MCP 서버)는 따로 배포하는 [minionto](https://github.com/ady95/minionto) 패키지입니다. `uv sync` 가 `pyproject.toml` 에 적힌 태그로 설치합니다. 권한·승인·감사(PART 5)와 MCP 연동(PART 6)은 별도 디렉터리가 아니라 패키지의 모듈로 들어 있습니다.
+
+장마다 태그(`ch20` … `ch39.1`)가 있어 그 장을 쓸 때의 코드로 돌아갈 수 있습니다. 태그 `pre-package` 까지는 엔진을 패키지가 아니라 `03-ontology-engine/minionto/` 폴더에 담고 있습니다.
 
 ## 실습 환경
 

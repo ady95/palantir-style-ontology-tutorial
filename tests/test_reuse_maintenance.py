@@ -12,7 +12,6 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 
 from minionto import OntologyClient  # noqa: E402
 from minionto.metamodel import Ontology  # noqa: E402

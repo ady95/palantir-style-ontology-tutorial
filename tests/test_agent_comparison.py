@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 sys.path.insert(0, str(ROOT / "10-benchmarks" / "agent_comparison"))
 
 from agents import OntologyAgent, PlainAgent, SqlAgent, run_turns  # noqa: E402

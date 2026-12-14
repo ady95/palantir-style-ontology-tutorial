@@ -29,7 +29,6 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ENGINE = ROOT / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from minionto.metamodel import Ontology  # noqa: E402
 from minionto.validator import validate  # noqa: E402

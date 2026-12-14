@@ -16,22 +16,16 @@ semantic = [
     "pyshacl>=0.30",
     "owlready2>=0.47",
 ]
-# PART 4~. Mini Ontology Engine
+# PART 4~. Mini Ontology Engine — 엔진은 따로 배포하는 minionto 패키지를 쓴다 (버전은 [tool.uv.sources] 의 태그)
 engine = [
-    "pydantic>=2.7",
-    "pyyaml>=6",
-    "psycopg[binary]>=3.2",
-    "fastapi>=0.115",
-    "uvicorn>=0.30",
-    "httpx>=0.27",
-    "pyjwt>=2.8",
+    "minionto[postgres,api,sdk,llm,mcp,semantic]",
 ]
 dev = [
     "pytest>=8",
 ]
 # PART 6~. AI 에이전트 연동 (MCP 서버·클라이언트, LangGraph 업무 그래프)
 agent = [
-    "mcp>=2.3",
+    "minionto[mcp,langgraph]",
     "langgraph>=1.2",
     "langgraph-checkpoint-postgres>=3.2",
 ]
@@ -39,6 +33,9 @@ agent = [
 [tool.uv]
 default-groups = ["semantic", "engine", "agent", "dev"]
 package = false
+
+[tool.uv.sources]
+minionto = { git = "https://github.com/ady95/minionto", tag = "v0.3.1" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

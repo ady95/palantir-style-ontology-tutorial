@@ -22,7 +22,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 sys.path.insert(0, str(HERE))
 
 from dotenv import load_dotenv  # noqa: E402
@@ -42,7 +41,8 @@ def run_graph(c, chat, run_id: str) -> dict:
     import time
 
     from langgraph.checkpoint.memory import InMemorySaver
-    from minionto.workflow import FilingRiskWorkflow, LLMWriter, config
+    sys.path.insert(0, str(ROOT / "08-tax-os-project"))
+    from workflow import FilingRiskWorkflow, LLMWriter, config
     w = LLMWriter(chat)
     t0 = time.perf_counter()
     g = FilingRiskWorkflow(c, {"id": "agent-01", "role": "AI비서", "type": "agent"}, writer=w,

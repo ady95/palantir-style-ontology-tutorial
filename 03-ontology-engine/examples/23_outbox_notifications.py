@@ -19,7 +19,6 @@ import warnings
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 sys.path.insert(0, str(ENGINE / "examples"))
 
 warnings.filterwarnings("ignore", message="Using `httpx` with")

@@ -11,7 +11,7 @@
 6. 승인 대기 중 변경 — 승인해도 엔진이 만료시키고, 그래프는 만료로 정리한다
 
 체크포인트는 메모리(InMemorySaver)에, 모든 DB 변경은 롤백한다. 체크포인트를 DB 에 두고 프로세스를
-나눠 실행하는 것은 CLI(python -m minionto workflow ...)로 한다 (27-3).
+나눠 실행하는 것은 CLI(python 08-tax-os-project/workflow.py ...)로 한다 (27-3).
 """
 
 from __future__ import annotations
@@ -21,13 +21,13 @@ from collections import Counter
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
 from minionto import OntologyClient  # noqa: E402
-from minionto.workflow import REQ, FilingRiskWorkflow, LLMWriter, TemplateWriter, config, interrupts  # noqa: E402
+sys.path.insert(0, str(ENGINE.parent / "08-tax-os-project"))       # 업무 그래프 (workflow.py)
+from workflow import REQ, FilingRiskWorkflow, LLMWriter, TemplateWriter, config, interrupts  # noqa: E402
 
 TAXOS = ENGINE / "ontologies" / "taxos" / "ontology.yaml"
 AS_OF = "2027-01-18"

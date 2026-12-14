@@ -760,6 +760,45 @@ wheels = [
 ]
 
 [[package]]
+name = "minionto"
+version = "0.3.1"
+source = { git = "https://github.com/ady95/minionto?tag=v0.3.1#2ad12afb1c6f9067390a2e9a5d8330b4ad5d6573" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+]
+
+[package.optional-dependencies]
+api = [
+    { name = "fastapi" },
+    { name = "pyjwt" },
+    { name = "uvicorn" },
+]
+langgraph = [
+    { name = "langchain-core" },
+    { name = "langgraph" },
+]
+llm = [
+    { name = "httpx" },
+]
+mcp = [
+    { name = "mcp" },
+    { name = "pyjwt" },
+    { name = "uvicorn" },
+]
+postgres = [
+    { name = "psycopg", extra = ["binary"] },
+]
+sdk = [
+    { name = "httpx" },
+]
+semantic = [
+    { name = "owlrl" },
+    { name = "rdflib" },
+]
+
+[[package]]
 name = "opentelemetry-api"
 version = "1.45.2"
 source = { registry = "https://pypi.org/simple" }
@@ -925,19 +964,13 @@ dependencies = [
 agent = [
     { name = "langgraph" },
     { name = "langgraph-checkpoint-postgres" },
-    { name = "mcp" },
+    { name = "minionto", extra = ["langgraph", "mcp"] },
 ]
 dev = [
     { name = "pytest" },
 ]
 engine = [
-    { name = "fastapi" },
-    { name = "httpx" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pydantic" },
-    { name = "pyjwt" },
-    { name = "pyyaml" },
-    { name = "uvicorn" },
+    { name = "minionto", extra = ["api", "llm", "mcp", "postgres", "sdk", "semantic"] },
 ]
 semantic = [
     { name = "owlready2" },
@@ -953,18 +986,10 @@ requires-dist = [{ name = "python-dotenv", specifier = ">=1.0" }]
 agent = [
     { name = "langgraph", specifier = ">=1.2" },
     { name = "langgraph-checkpoint-postgres", specifier = ">=3.2" },
-    { name = "mcp", specifier = ">=2.3" },
+    { name = "minionto", extras = ["mcp", "langgraph"], git = "https://github.com/ady95/minionto?tag=v0.3.1" },
 ]
 dev = [{ name = "pytest", specifier = ">=8" }]
-engine = [
-    { name = "fastapi", specifier = ">=0.115" },
-    { name = "httpx", specifier = ">=0.27" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
-    { name = "pydantic", specifier = ">=2.7" },
-    { name = "pyjwt", specifier = ">=2.8" },
-    { name = "pyyaml", specifier = ">=6" },
-    { name = "uvicorn", specifier = ">=0.30" },
-]
+engine = [{ name = "minionto", extras = ["postgres", "api", "sdk", "llm", "mcp", "semantic"], git = "https://github.com/ady95/minionto?tag=v0.3.1" }]
 semantic = [
     { name = "owlready2", specifier = ">=0.47" },
     { name = "owlrl", specifier = ">=7.1" },

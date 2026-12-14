@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "09-auto-ontology"))
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 
 from ao_adapter import definition, pascal, prop_type, to_minionto  # noqa: E402
 

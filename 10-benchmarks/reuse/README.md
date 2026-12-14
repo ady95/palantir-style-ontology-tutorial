@@ -28,4 +28,4 @@ uv run pytest -q tests/test_reuse_maintenance.py
 | LLM 시스템 프롬프트·MCP 지침·도구 설명 예시·SDK 주석·권한 거부 문구에 세무 표현 | 도메인 중립 문구 + 컨텍스트 첫 줄에 정의의 표시 이름·설명 |
 | 감사 추적이 세무의 `notifications` 테이블 이름을 직접 씀 | 객체 타입의 `event_property` 선언으로 발송 결과 객체를 찾음 |
 
-엔진에 남은 세무 전용 모듈: `workflow.py`(27장 업무 그래프), `reasoning.py`(30장 고객 분류 동기화), `cli.py` 의 `workflow`·`reason` 명령.
+35장 당시 엔진에 남은 세무 전용 모듈: `workflow.py`(27장 업무 그래프), `reasoning.py`(30장 고객 분류 동기화), `cli.py` 의 `workflow`·`reason` 명령. 엔진을 패키지로 분리하면서 업무 그래프는 `08-tax-os-project/workflow.py`, 분류 반영은 `06-hybrid-ontology/segments.py` 로 옮겼습니다.

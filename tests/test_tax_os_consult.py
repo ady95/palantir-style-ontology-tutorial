@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 sys.path.insert(0, str(ROOT / "08-tax-os-project"))
 
 from consult import Doc, Knowledge, TemplateResponder, check_answer, handle, open_inquiries  # noqa: E402

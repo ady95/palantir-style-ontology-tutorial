@@ -22,12 +22,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 
 from rdflib import RDF, Graph, URIRef  # noqa: E402
 
 from minionto import OntologyClient  # noqa: E402
-from minionto.reasoning import SYSTEM, infer, plan_segments, sync_segments  # noqa: E402
+from segments import SYSTEM, infer, plan_segments, sync_segments  # noqa: E402
 from minionto.semantic import Mapping  # noqa: E402
 
 MAPPING = HERE / "taxos_mapping.yaml"

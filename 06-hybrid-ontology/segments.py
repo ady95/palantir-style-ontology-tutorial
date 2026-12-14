@@ -1,8 +1,11 @@
-"""OWL 추론 결과를 업무에 쓰기 (30장)
+"""OWL 추론 결과를 업무에 쓰기 — 고객 분류(CustomerSegment) 동기화 (30장)
 
-    운영 DB ──(매핑, 엔진 경유)──▶ RDF ──(+ TBox, OWL-RL)──▶ 정의 클래스 소속
+    uv run python 06-hybrid-ontology/segments.py plan [-v]     # 할 일만 계산 (바꾸지 않음)
+    uv run python 06-hybrid-ontology/segments.py sync          # 시스템 Action 으로 반영
+
+    운영 DB ──(매핑, 엔진 경유)──▶ RDF ──(+ TBox, OWL-RL)──▶ 정의 클래스 소속      ← minionto.reasoning.infer
         ▲                                                        │
-        └──── assign_segment / release_segment (시스템 Action) ◀─┘
+        └──── assign_segment / release_segment (시스템 Action) ◀─┘                ← 이 파일
 
 원칙
 1. 추론 결과를 운영 데이터에 직접 쓰지 않는다. 시스템 실행자의 Action 으로만 — 권한·실행 조건·감사 기록이 그대로.
@@ -14,83 +17,13 @@
 
 from __future__ import annotations
 
-import re
-import time
 import uuid
-from dataclasses import dataclass, field
+from pathlib import Path
 
-import owlrl
-from rdflib import OWL, RDF, Graph, Namespace, URIRef
-from rdflib.collection import Collection
+from minionto.reasoning import SYSTEM, Inference, infer
+from minionto.semantic import Mapping
 
-from .semantic import Mapping, export_rdf
-
-ERR = Namespace("http://www.daml.org/2002/03/agents/agent-ont#")     # owlrl 이 모순을 남기는 어휘
-SYSTEM = {"id": "reasoner", "role": "시스템", "type": "system"}
-
-
-@dataclass
-class Inference:
-    source: str                                           # 추론에 쓴 모델 (근거 모델로 남는다)
-    members: dict[URIRef, dict[str, list[str]]]          # 정의 클래스 → {객체 키: 근거 ID}
-    errors: list[str]                                     # OWL-RL 이 찾은 모순
-    triples: tuple[int, int]                              # (추론 전, 추론 후)
-    seconds: float
-    complete: bool                                        # 시스템 권한으로 전부 내보낸 그래프인가
-    graph: Graph = field(repr=False, default=None)        # 추론 후 그래프 (질의용)
-
-    def count(self) -> dict[URIRef, int]:
-        return {c: len(v) for c, v in self.members.items()}
-
-
-def _restrictions(owl: Graph, cls: URIRef) -> list[tuple[URIRef, URIRef]]:
-    """정의 클래스의 someValuesFrom 조건 → [(속성, 채움 클래스)] — 근거를 찾는 데 쓴다"""
-    out = []
-    for eq in owl.objects(cls, OWL.equivalentClass):
-        for lst in owl.objects(eq, OWL.intersectionOf):
-            for part in Collection(owl, lst):
-                p, f = owl.value(part, OWL.onProperty), owl.value(part, OWL.someValuesFrom)
-                if p is not None and f is not None:
-                    out.append((p, f))
-    return out
-
-
-def _pk(m: Mapping, object_type: str, node: URIRef) -> str | None:
-    tpl = m.base + m.types[object_type].iri
-    pattern = "^" + re.escape(tpl).replace(re.escape("{"), "{").replace(re.escape("}"), "}")
-    pattern = re.sub(r"{\w+}", "([^/]+)", pattern) + "$"
-    hit = re.match(pattern, str(node))
-    return hit.group(1) if hit else None
-
-
-def infer(client, m: Mapping, actor: dict | None = None, extra: Graph | None = None) -> Inference:
-    """운영 데이터를 내보내 OWL-RL 로 추론하고, 매핑의 inferred 클래스마다 소속 객체와 근거를 구한다
-
-    extra: 추론 전에 덧붙일 트리플 (예제·테스트에서 모순을 일부러 넣을 때)"""
-    actor = actor or SYSTEM
-    t0 = time.perf_counter()
-    g = export_rdf(client, m, actor=actor)
-    n0 = len(g)
-    g += m.owl
-    if extra is not None:
-        g += extra
-    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics, axiomatic_triples=False, datatype_axioms=False).expand(g)
-    errors = sorted(str(o) for s in g.subjects(RDF.type, ERR.ErrorMessage) for o in g.objects(s, ERR.error))
-    members: dict[URIRef, dict[str, list[str]]] = {}
-    for cls, spec in m.inferred.items():
-        conds = _restrictions(m.owl, cls)
-        found = {}
-        for s in set(g.subjects(RDF.type, cls)):
-            pk = _pk(m, spec["object_type"], s)
-            if pk is None:
-                continue
-            found[pk] = sorted({str(o).rsplit("/", 1)[-1] for p, f in conds for o in g.objects(s, p)
-                                if (o, RDF.type, f) in g})
-        members[cls] = dict(sorted(found.items()))
-    version = next((str(v) for v in m.owl.objects(None, OWL.versionInfo)), "")
-    source = f"OWL-RL {m.name or 'mapping'} {version}".strip()
-    return Inference(source, members, errors, (n0, len(g)), round(time.perf_counter() - t0, 2),
-                     actor.get("type") == "system", g)
+MAPPING = Path(__file__).resolve().parent / "taxos_mapping.yaml"
 
 
 def plan_segments(client, m: Mapping, inf: Inference) -> list[dict]:
@@ -149,4 +82,47 @@ def sync_segments(client, m: Mapping, inf: Inference, actor: dict | None = None)
     return out
 
 
-__all__ = ["Inference", "infer", "plan_segments", "sync_segments", "SYSTEM"]
+# ====================================================================== 명령줄 (예전 `python -m minionto reason plan|sync`)
+def cmd_reason(args) -> int:
+    """OWL 추론 → 고객 분류(CustomerSegment) 동기화 (30장). plan 은 바꾸지 않고, sync 는 시스템 Action 으로 반영"""
+    from collections import Counter
+
+    from minionto.db import load_env
+    from minionto.objects import OntologyClient
+    from minionto.semantic import Mapping
+    load_env()
+    m = Mapping.load(args.mapping)
+    with OntologyClient(m.onto, args.db_url, today=args.today) as c:
+        inf = infer(c, m)
+        print(f"{inf.source} · 트리플 {inf.triples[0]:,} → {inf.triples[1]:,} · {inf.seconds}초 · 모순 {len(inf.errors)}건")
+        for cls, n in inf.count().items():
+            print(f"  {m.short(cls):26s} {n:4d}  → {m.inferred[cls]['segment']}")
+        if args.op == "infer":
+            return 0
+        if args.op == "plan":
+            plan = plan_segments(c, m, inf)
+            for p in plan:
+                if p["op"] != "assign" or args.verbose:
+                    print(f"  {p['op']:7s} {p['customer']} {p['segment']} {p.get('why', '')}")
+            print("계획: " + (", ".join(f"{k} {v}" for k, v in Counter(p["op"] for p in plan).items()) or "할 일 없음"))
+            return 0
+        res = sync_segments(c, m, inf)
+        print("반영: " + (", ".join(f"{k} {v}" for k, v in Counter(r["status"] for r in res).items()) or "할 일 없음"))
+        return 0 if all(r["status"] in ("completed", "skip", "keep") for r in res) else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="OWL 추론 → 고객 분류 동기화: infer·plan·sync (30장)")
+    ap.add_argument("op", choices=["infer", "plan", "sync"])
+    ap.add_argument("mapping", nargs="?", default=str(MAPPING), help="매핑 파일 (기본: taxos_mapping.yaml)")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--today")
+    ap.add_argument("--db-url")
+    return cmd_reason(ap.parse_args(argv))
+
+
+__all__ = ["plan_segments", "sync_segments", "SYSTEM", "infer"]
+
+if __name__ == "__main__":
+    raise SystemExit(main())

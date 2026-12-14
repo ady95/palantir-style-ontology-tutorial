@@ -200,8 +200,8 @@ def compare(taxos: OntologyClient, gold: dict, draft_data: dict, entries: dict[s
     fields, per_action = Counter(), []
     with taxos.conn.transaction(force_rollback=True):
         taxos.actions.ensure_tables()
-        draft_c = OntologyClient(Ontology.model_validate(draft_data), base_dir=TAXOS.parent, today=TODAY)
-        draft_c._conn = taxos.conn                                  # 같은 연결·같은 롤백 범위
+        draft_c = OntologyClient(Ontology.model_validate(draft_data), base_dir=TAXOS.parent, today=TODAY,
+                                 conn=taxos.db)                     # 같은 연결·같은 롤백 범위
         for gname, dname in pairs:
             entry = entries[dname]
             gs, ds = gold_spec(taxos.onto, gname), draft_spec(entry)

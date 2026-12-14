@@ -22,7 +22,6 @@ from pathlib import Path
 import yaml
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 from minionto import Ontology, OntologyClient  # noqa: E402
 
@@ -124,8 +123,8 @@ def main() -> int:
         raw["actions"]["broken_submit"] = {                     # 18-3 의 일부러 잘못 정의한 Action
             "display_name": "잘못 정의된 제출 처리", "target": "TaxReturn", "permission": {"roles": ["세무사"]},
             "edits": [{"update_linked": "submissions", "set": {"status": "제출완료", "submitted_at": None}}]}
-        broken = OntologyClient(Ontology.model_validate(raw), base_dir=TAXOS.parent, today=AS_OF)
-        broken._conn = onto.conn                                # 같은 연결·같은 롤백 트랜잭션
+        broken = OntologyClient(Ontology.model_validate(raw), base_dir=TAXOS.parent, today=AS_OF,
+                                conn=onto.db)                   # 같은 연결·같은 롤백 트랜잭션
         t0 = time.monotonic()
         res = broken.actions.apply("broken_submit", ret, actor=TAX, retries=3)
         line("제출일 없이 제출완료 (DB 제약 위반)", res)

@@ -12,7 +12,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 sys.path.insert(0, str(ROOT / "01-traditional-ontology"))
 
 from rdflib import URIRef  # noqa: E402

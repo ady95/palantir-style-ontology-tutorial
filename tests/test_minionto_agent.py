@@ -12,7 +12,6 @@ from pathlib import Path
 import pytest
 
 ENGINE = Path(__file__).resolve().parent.parent / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from minionto import OntologyClient  # noqa: E402
 from minionto.agent import AgentSession  # noqa: E402

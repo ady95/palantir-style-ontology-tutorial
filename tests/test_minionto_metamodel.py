@@ -15,7 +15,6 @@ import yaml
 from pydantic import ValidationError
 
 ENGINE = Path(__file__).resolve().parent.parent / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from minionto import Ontology, Schema, load, validate  # noqa: E402
 from minionto.loader import OntologyLoadError  # noqa: E402

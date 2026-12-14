@@ -15,7 +15,6 @@ import pytest
 import yaml
 
 ENGINE = Path(__file__).resolve().parent.parent / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from minionto.registry import REGISTRY_SCHEMA, Package, Registry, RegistryError, diff, suggest_version  # noqa: E402
 

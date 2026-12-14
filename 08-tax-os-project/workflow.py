@@ -1,5 +1,8 @@
 """업무 그래프 — 신고 지연 위험 고객 처리 에이전트 (27장, LangGraph)
 
+    uv run python 08-tax-os-project/workflow.py run --task W1 --today 2027-01-18 [--llm]
+    uv run python 08-tax-os-project/workflow.py resume|show --task W1 [--stop]
+
     탐지(detect) → 분석(analyze) → 메모 작성(draft, LLM) → 실행(act) → … 다음 대상 …
                 → 승인 대기(wait_approval, 중단·재개) → 확인(verify) → 보고(report, LLM)
 
@@ -27,10 +30,10 @@ from typing import Annotated, Any, Callable, Iterator, Literal, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from .actions import ENGINE_SCHEMA
-from .agent import AgentSession, SessionStore
-from .audit import AuditLog
-from .objects import OntologyClient
+from minionto.actions import ENGINE_SCHEMA
+from minionto.agent import AgentSession, SessionStore
+from minionto.audit import AuditLog
+from minionto.objects import OntologyClient
 
 REQ = "request_missing_documents"
 DONE = {"completed", "approval_required"}           # 엔진이 받아들인 결과
@@ -381,3 +384,122 @@ def interrupts(result: dict) -> list[Any]:
 
 __all__ = ["FilingRiskWorkflow", "LLMWriter", "TemplateWriter", "check_note", "config", "postgres_saver",
            "interrupts", "REQ"]
+
+
+# ====================================================================== 명령줄 (예전 `python -m minionto workflow`)
+def _wf_line(node: str, upd: dict) -> str | None:
+    """그래프 진행을 한 줄로 (노드가 남긴 log 로)"""
+    for x in (upd or {}).get("log", []):
+        if node == "detect":
+            return (f"detect         자료수집중 신고 {x['returns']}건 · 고객 {x['customers']}명 → "
+                    f"대상 {x['targets']}건")
+        if node == "analyze":
+            return f"analyze  {x['return_id']}  판단 {x['check']}"
+        if node == "draft":
+            return f"draft    {x['return_id']}  메모 {x['by']}" + (f"  (검사 {x['problems']})" if x["problems"] else "")
+        if node == "act":
+            return f"act      {x['return_id']}  {x['status']}"
+        if node == "wait_approval":
+            return f"wait_approval  승인 대기 {x['waiting']}건"
+        if node == "verify":
+            return f"verify         확인 문제 {x['problems']}건"
+    return None
+
+
+def _wf_stream(graph, inp, cfg, verbose: bool) -> None:
+    for chunk in graph.stream(inp, cfg, stream_mode="updates"):
+        for node, upd in chunk.items():
+            if node == "__interrupt__":
+                continue
+            line = _wf_line(node, upd if isinstance(upd, dict) else {})
+            if line and (verbose or not line.startswith("analyze")):
+                print(line)
+
+
+def _wf_finish(graph, cfg) -> int:
+    st = graph.get_state(cfg)
+    v = st.values
+    waits = [i.value for t in st.tasks for i in t.interrupts]
+    if waits:
+        w = waits[0]
+        print(f"\n멈춤: {w['message']} (업무 {w['task_id']})")
+        for x in w["waiting"]:
+            print(f"  승인 {x['approval_id'][:8]}  {x['return_id']} ({x['customer_id']})  메모: {x['note']}")
+        print("승인·반려는 사람이: python -m minionto approvals decide <파일> <승인ID> --actor <id>,세무사,human")
+        print(f"이어 가기: python 08-tax-os-project/workflow.py resume --task {w['task_id']}")
+        return 0
+    r = v.get("report") or {}
+    print(f"\n보고 (기준일 {r.get('as_of')}, 점수 {r.get('min_score')} 이상 {r.get('targets')}건)")
+    print("  결과    " + ", ".join(f"{k} {n}" for k, n in r.get("counts", {}).items()))
+    print("  완료    " + ", ".join(r.get("completed", [])))
+    print("  승인    " + ", ".join(f"{k} {s}" for k, s in r.get("approval", {}).items()))
+    for why, ids in r.get("handoff_by_reason", {}).items():
+        print(f"  넘김 {len(ids):2d}건  {why}")
+    print("  확인 실패 " + (", ".join(r.get("unverified", [])) or "없음"))
+    print("\n요약:\n" + (v.get("summary") or ""))
+    return 0
+
+
+def cmd_workflow(args) -> int:
+    """신고 지연 위험 고객 처리 업무 그래프 (27장)"""
+    from minionto.db import database_url, load_env
+    from minionto.loader import load
+    load_env()
+    saver = postgres_saver(database_url(load(args.file), args.db_url))
+    cfg = config(args.task)
+    prev = saver.get_tuple(cfg)
+    if args.op == "run" and prev is not None:
+        raise SystemExit(f"업무 '{args.task}' 가 이미 있습니다. 이어 가려면 resume, 새로 하려면 다른 --task")
+    if args.op != "run" and prev is None:
+        raise SystemExit(f"업무 '{args.task}' 가 없습니다")
+    as_of = args.today if args.op == "run" else prev.checkpoint["channel_values"].get("as_of")
+    with OntologyClient.open(args.file, args.db_url, today=as_of) as client:
+        writer = TemplateWriter()
+        if args.llm:
+            from minionto.llm import ChatClient
+            writer = LLMWriter(ChatClient())
+        graph = FilingRiskWorkflow(client, _actor(args.actor), writer=writer,
+                                   min_score=args.min_score).build(checkpointer=saver)
+        if args.op == "show":
+            hist = list(graph.get_state_history(cfg))
+            print(f"체크포인트 {len(hist)}개 · 다음 노드 {graph.get_state(cfg).next}")
+            return _wf_finish(graph, cfg)
+        if args.op == "run":
+            inp = {"task_id": args.task, "as_of": as_of, "min_score": args.min_score}
+        else:
+            from langgraph.types import Command
+            inp = Command(resume={"stop": True} if args.stop else "check")
+        _wf_stream(graph, inp, cfg, args.verbose)
+        if args.llm:
+            print(f"\nLLM 사용: {json.dumps(writer.usage)}")
+        return _wf_finish(graph, cfg)
+
+
+def _actor(text: str) -> dict:
+    try:
+        aid, role, atype = text.split(",")
+    except ValueError:
+        raise SystemExit("--actor 는 '아이디,역할,유형' 형식입니다 (예: A001,세무사,human)") from None
+    return {"id": aid, "role": role, "type": atype}
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    from pathlib import Path
+    taxos = Path(__file__).resolve().parents[1] / "03-ontology-engine" / "ontologies" / "taxos" / "ontology.yaml"
+    ap = argparse.ArgumentParser(description="신고 지연 위험 고객 처리 업무 그래프 — 실행·재개·상태 (27장)")
+    ap.add_argument("op", choices=["run", "resume", "show"])
+    ap.add_argument("--file", default=str(taxos), help="정의 파일 (기본: 세무 정의)")
+    ap.add_argument("--task", required=True, help="업무 ID (그래프 thread_id = 도구 세션 키)")
+    ap.add_argument("--actor", default="agent-01,AI비서,agent")
+    ap.add_argument("--min-score", type=int, default=50)
+    ap.add_argument("--llm", action="store_true", help="메모·요약을 OpenAI 호환 LLM 으로")
+    ap.add_argument("--stop", action="store_true", help="resume: 승인을 더 기다리지 않고 보고")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--today")
+    ap.add_argument("--db-url")
+    return cmd_workflow(ap.parse_args(argv))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

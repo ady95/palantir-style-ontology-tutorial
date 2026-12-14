@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "03-ontology-engine"))
 
 from minionto import OntologyClient  # noqa: E402
 from minionto.agent import AgentSession  # noqa: E402

@@ -17,7 +17,6 @@ from pathlib import Path
 import pytest
 
 ENGINE = Path(__file__).resolve().parent.parent / "03-ontology-engine"
-sys.path.insert(0, str(ENGINE))
 
 from fastapi.testclient import TestClient  # noqa: E402
 

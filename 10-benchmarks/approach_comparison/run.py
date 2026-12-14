@@ -298,7 +298,9 @@ def loc() -> dict:
     def count(p: Path) -> int:
         return sum(1 for x in p.read_text(encoding="utf-8").splitlines()
                    if x.strip() and not x.strip().startswith(("#", '"""')))
-    engine = sum(count(p) for p in (ROOT / "03-ontology-engine" / "minionto").glob("*.py"))
+    import minionto
+    src = Path(minionto.__file__).resolve().parent                 # 설치된 엔진 패키지 (하위 패키지 포함)
+    engine = sum(count(p) for p in src.rglob("*.py") if "__pycache__" not in p.parts)
     return {"업무 코드": {k: count(HERE / f) for k, f in (("A", "a_sql.py"), ("B", "b_rdf.py"), ("C", "c_onto.py"),
                                                        ("D", "d_hybrid.py"))},
             "선언": {"taxos.ttl": count(ROOT / "01-traditional-ontology" / "ontology" / "taxos.ttl"),
@@ -306,7 +308,7 @@ def loc() -> dict:
                    "ontology.yaml": count(TAXOS), "taxos_mapping.yaml": count(MAPPING),
                    "taxos_rules.ttl": count(ROOT / "06-hybrid-ontology" / "taxos_rules.ttl")},
             "기반": {"07장 ETL(01_build_graph.py)": count(ROOT / "01-traditional-ontology" / "01_build_graph.py"),
-                   "MiniOnto 엔진(minionto/*.py)": engine}}
+                   "MiniOnto 엔진(minionto 패키지)": engine}}
 
 
 def summary(r: dict) -> str:

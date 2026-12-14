@@ -34,7 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-for p in (ROOT / "03-ontology-engine", ROOT / "10-benchmarks" / "agent_comparison", ROOT / "08-tax-os-project",
+for p in (ROOT / "10-benchmarks" / "agent_comparison", ROOT / "08-tax-os-project",
           ROOT / "01-traditional-ontology"):
     sys.path.insert(0, str(p))
 

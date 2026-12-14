@@ -24,7 +24,6 @@ from datetime import timedelta
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ENGINE))
 
 warnings.filterwarnings("ignore", message="Using `httpx` with")
 from dotenv import load_dotenv  # noqa: E402

@@ -16,8 +16,8 @@ cd 03-ontology-engine
 uv run python -m minionto mapping check ../06-hybrid-ontology/taxos_mapping.yaml --db
 uv run python -m minionto mapping export ../06-hybrid-ontology/taxos_mapping.yaml --actor A001,세무사,human -o taxos.ttl
 uv run python -m minionto mapping draft ../06-hybrid-ontology/taxos_mapping.yaml -o draft.yaml
-uv run python -m minionto reason plan ../06-hybrid-ontology/taxos_mapping.yaml     # 30장: 바꾸지 않고 계획만
-uv run python -m minionto reason sync ../06-hybrid-ontology/taxos_mapping.yaml     # 시스템 Action 으로 반영
+uv run python ../06-hybrid-ontology/segments.py plan     # 30장: 바꾸지 않고 계획만
+uv run python ../06-hybrid-ontology/segments.py sync     # 시스템 Action 으로 반영
 ```
 
 ## 29장 실행 결과 (기본 데이터, ch29 태그 — 세무 정의 v0.6.0)
