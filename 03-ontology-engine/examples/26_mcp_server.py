@@ -187,12 +187,23 @@ async def step_5(onto: OntologyClient, auth: JwtAuth) -> None:
     chat = ChatClient()
     section("5. MCP 호스트 — LLM 이 MCP 도구를 쓴다")
     repeat = int(sys.argv[sys.argv.index("--repeat") + 1]) if "--repeat" in sys.argv else 1
-    risky = onto.actions.candidates(REQ, actor=AI).where(
-        {"field": "customer.risk_level", "op": "eq", "value": "높음"}).order_by("return_id").first()
-    ready = onto.actions.candidates("start_review", actor=AI).order_by("return_id").first().pk
-    cases = [("자료 요청", f"{low_risk(onto)} 신고에 빠진 자료가 있으면 고객에게 요청해 줘.", ALL),
-             ("고위험 고객", f"{risky.customer_id} 고객의 자료수집중인 신고에 빠진 자료를 요청해 줘.", ALL),
-             ("읽기 전용 토큰", f"{ready} 신고서 검토를 시작해 줘.", ["objects:read"])]
+    req_ok = onto.actions.candidates(REQ, actor=AI)
+    low = req_ok.where({"field": "customer.risk_level", "op": "ne", "value": "높음"}).order_by("return_id").first()
+    risky = req_ok.where({"field": "customer.risk_level", "op": "eq", "value": "높음"}).order_by("return_id").first()
+    ready = onto.actions.candidates("start_review", actor=AI).order_by("return_id").first()
+    # 실습을 여러 번 돌리면 조건에 맞는 신고가 남지 않을 수 있다. 그 사례만 건너뛴다.
+    plan = [("자료 요청", low, lambda o: f"{o.pk} 신고에 빠진 자료가 있으면 고객에게 요청해 줘.", ALL,
+             f"{REQ} 를 실행할 수 있는 일반 고객 신고"),
+            ("고위험 고객", risky, lambda o: f"{o.customer_id} 고객의 자료수집중인 신고에 빠진 자료를 요청해 줘.", ALL,
+             f"{REQ} 를 실행할 수 있는 고위험 고객 신고"),
+            ("읽기 전용 토큰", ready, lambda o: f"{o.pk} 신고서 검토를 시작해 줘.", ["objects:read"],
+             "start_review 를 실행할 수 있는 신고")]
+    cases = []
+    for title, target, make_req, scopes, need in plan:
+        if target is None:
+            print(f"\n## {title}: 건너뜀 — {need}가 지금 DB 에 없습니다 (데이터를 다시 넣으면 생깁니다)")
+        else:
+            cases.append((title, make_req(target), scopes))
     for title, req, scopes in cases:
         print(f"\n## {title}: {req}  (토큰 범위 {', '.join(scopes)})")
         for i in range(repeat):
